@@ -359,6 +359,10 @@
         <h3>Code Count Shown to Users</h3>
         <label class="f" for="inCodeCount">Total codes text — users see this in the app</label>
         <input class="txt" type="text" id="inCodeCount" placeholder="10K+">
+        <label class="f" for="inVerifiedCount">Verified count text — shows on the Home screen</label>
+        <input class="txt" type="text" id="inVerifiedCount" placeholder="2623">
+        <label class="f" for="inAndazaCount">Andaza count text — shows on the Home screen</label>
+        <input class="txt" type="text" id="inAndazaCount" placeholder="83">
         <p class="who" style="text-align:left;margin-top:8px">Example: 10K+ — the real count is shown only on your Dashboard.</p>
       </div>
 
@@ -399,7 +403,7 @@ const FS_BASE = "https://firestore.googleapis.com/v1/projects/jrk-mobile-ic-chec
 const DOC_URL = FS_BASE + "/config/app";
 const COLL_URL = FS_BASE + "/config?documentId=app";
 const USERS_URL = FS_BASE + "/users?pageSize=300";
-const FIELDS = ["maintenance", "announcement", "aiScan", "photoScan", "billSection", "whatsapp", "updateNotice", "codeCountText", "cfgV"];
+const FIELDS = ["maintenance", "announcement", "aiScan", "photoScan", "billSection", "whatsapp", "updateNotice", "codeCountText", "verifiedCountText", "andazaCountText", "cfgV"];
 
 const app = initializeApp(firebaseConfig);
 const auth = initializeAuth(app, { persistence: indexedDBLocalPersistence, popupRedirectResolver: browserPopupRedirectResolver });
@@ -478,7 +482,7 @@ onAuthStateChanged(auth, async user => {
 
 /* ---------- app controls: config/app (unchanged flow) ---------- */
 function parseDoc(doc) {
-  const c = { maintenance: false, announcement: "", aiScan: true, photoScan: true, billSection: true, whatsapp: true, updateNotice: "", codeCountText: "10K+", cfgV: 0 };
+  const c = { maintenance: false, announcement: "", aiScan: true, photoScan: true, billSection: true, whatsapp: true, updateNotice: "", codeCountText: "10K+", verifiedCountText: "2623", andazaCountText: "83", cfgV: 0 };
   const f = (doc && doc.fields) || {};
   const bv = k => (f[k] && typeof f[k].booleanValue === "boolean") ? f[k].booleanValue : null;
   const sv = k => (f[k] && typeof f[k].stringValue === "string") ? f[k].stringValue : null;
@@ -491,6 +495,8 @@ function parseDoc(doc) {
   if ((v = bv("whatsapp")) !== null) c.whatsapp = v;
   if ((v = sv("updateNotice")) !== null) c.updateNotice = v;
   if ((v = sv("codeCountText")) !== null) c.codeCountText = v;
+  if ((v = sv("verifiedCountText")) !== null) c.verifiedCountText = v;
+  if ((v = sv("andazaCountText")) !== null) c.andazaCountText = v;
   if (f.cfgV && f.cfgV.integerValue != null) c.cfgV = parseInt(f.cfgV.integerValue, 10) || 0;
   return c;
 }
@@ -500,6 +506,8 @@ function fillForm(c) {
   $("inAnnouncement").value = c.announcement || "";
   $("inUpdateNotice").value = c.updateNotice || "";
   $("inCodeCount").value = c.codeCountText || "10K+";
+  $("inVerifiedCount").value = c.verifiedCountText || "2623";
+  $("inAndazaCount").value = c.andazaCountText || "83";
   $("swAiScan").checked = c.aiScan !== false;
   $("swPhotoScan").checked = c.photoScan !== false;
   $("swBillSection").checked = c.billSection !== false;
@@ -546,6 +554,8 @@ $("saveBtn").addEventListener("click", async () => {
     whatsapp: { booleanValue: $("swWhatsapp").checked },
     updateNotice: { stringValue: $("inUpdateNotice").value },
     codeCountText: { stringValue: $("inCodeCount").value.trim() || "10K+" },
+    verifiedCountText: { stringValue: $("inVerifiedCount").value.trim() || "2623" },
+    andazaCountText: { stringValue: $("inAndazaCount").value.trim() || "83" },
     cfgV: { integerValue: String(newV) }
   }};
   try {
