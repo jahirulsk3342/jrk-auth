@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mobile iC Checker — Sign In</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #FDF7E7;
+    color: #3A2E00;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px 32px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    width: 100%;
+    max-width: 420px;
+    background: #FFFFFF;
+    border-radius: 20px;
+    box-shadow: 0 18px 45px rgba(138, 95, 0, 0.16), 0 3px 10px rgba(138, 95, 0, 0.10);
+    overflow: hidden;
+    animation: rise 0.45s ease both;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .band {
+    background: linear-gradient(135deg, #FFE98A 0%, #F5C542 55%, #E8A90C 100%);
+    padding: 28px 24px 22px;
+    text-align: center;
+  }
+  .medallion {
+    width: 76px; height: 76px;
+    margin: 0 auto 12px;
+    background: rgba(255,255,255,0.35);
+    border: 2px solid rgba(255,255,255,0.65);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 16px rgba(91, 67, 0, 0.22);
+  }
+  .band h1 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    color: #5B4300;
+  }
+  .band p {
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #8A5F00;
+  }
+  .body { padding: 26px 24px 28px; }
+  .state { display: none; }
+  .state.active { display: block; animation: rise 0.3s ease both; }
+  .spinner {
+    width: 42px; height: 42px;
+    margin: 6px auto 16px;
+    border-radius: 50%;
+    border: 4px solid #F3E3AC;
+    border-top-color: #E8A90C;
+    animation: spin 0.85s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .center { text-align: center; }
+  .msg { font-size: 15px; line-height: 1.55; color: #4A3A08; }
+  .msg strong { color: #5B4300; }
+  .small { font-size: 13px; color: #8A5F00; line-height: 1.5; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%;
+    padding: 14px 18px;
+    margin-top: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #FFE98A 0%, #F5C542 55%, #E8A90C 100%);
+    color: #5B4300;
+    font-size: 15px; font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 5px 14px rgba(232, 169, 12, 0.35);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+  }
+  .btn:active { transform: scale(0.985); }
+  .btn:disabled { opacity: 0.6; cursor: default; }
+  .btn.secondary {
+    background: #FFFFFF;
+    border: 1.5px solid #E8A90C;
+    color: #5B4300;
+    box-shadow: none;
+  }
+  .divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 20px 0 4px;
+    color: #B08A1E; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  }
+  .divider::before, .divider::after {
+    content: ""; flex: 1; height: 1px; background: #F0DFA3;
+  }
+  label.field-label {
+    display: block;
+    font-size: 13px; font-weight: 700; color: #5B4300;
+    margin-bottom: 8px;
+  }
+  input[type="email"] {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1.5px solid #E7D48F;
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: inherit;
+    color: #3A2E00;
+    background: #FFFDF4;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  input[type="email"]:focus {
+    border-color: #E8A90C;
+    box-shadow: 0 0 0 4px rgba(245, 197, 66, 0.35);
+    background: #FFFFFF;
+  }
+  .error-box {
+    background: #FFF3F1;
+    border: 1.5px solid #F0B8AE;
+    color: #7A1F12;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14px; line-height: 1.55;
+  }
+  .sent-icon {
+    width: 56px; height: 56px; margin: 0 auto 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FFE98A, #F5C542, #E8A90C);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 16px rgba(232, 169, 12, 0.35);
+  }
+  .footer-note { margin-top: 20px; text-align: center; }
+</style>
+</head>
+<body>
+  <main class="card" role="main">
+    <div class="band">
+      <div class="medallion" aria-hidden="true">
+        <!-- IC chip logo (inline SVG) -->
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g stroke="#5B4300" stroke-width="2.4" stroke-linecap="round">
+            <line x1="17" y1="4" x2="17" y2="11"/><line x1="24" y1="4" x2="24" y2="11"/><line x1="31" y1="4" x2="31" y2="11"/>
+            <line x1="17" y1="37" x2="17" y2="44"/><line x1="24" y1="37" x2="24" y2="44"/><line x1="31" y1="37" x2="31" y2="44"/>
+            <line x1="4" y1="17" x2="11" y2="17"/><line x1="4" y1="24" x2="11" y2="24"/><line x1="4" y1="31" x2="11" y2="31"/>
+            <line x1="37" y1="17" x2="44" y2="17"/><line x1="37" y1="24" x2="44" y2="24"/><line x1="37" y1="31" x2="44" y2="31"/>
+          </g>
+          <rect x="11" y="11" width="26" height="26" rx="5" fill="#FFF7D6" stroke="#5B4300" stroke-width="2.4"/>
+          <circle cx="24" cy="24" r="5" fill="#E8A90C" stroke="#5B4300" stroke-width="2"/>
+          <circle cx="16.5" cy="16.5" r="1.6" fill="#5B4300"/>
+        </svg>
+      </div>
+      <h1>Mobile iC Checker</h1>
+      <p>Sign in to continue</p>
+    </div>
+
+    <div class="body">
+      <!-- Loading state -->
+      <section id="state-loading" class="state active center" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="msg" id="loading-text">Please wait…</p>
+      </section>
+
+      <!-- Choice state (no mode) -->
+      <section id="state-choice" class="state">
+        <p class="msg center">Choose how you would like to sign in:</p>
+        <button type="button" class="btn" id="btn-choice-google">
+          <svg width="20" height="20" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/>
+            <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+            <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+            <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/>
+          </svg>
+          Continue with Google
+        </button>
+        <div class="divider">OR</div>
+        <button type="button" class="btn secondary" id="btn-choice-email">
+          Sign in with Email Link
+        </button>
+      </section>
+
+      <!-- Email form state -->
+      <section id="state-email" class="state">
+        <form id="email-form" novalidate>
+          <p class="msg" id="email-form-note" style="margin-bottom:16px;">Enter your Gmail address and we will send you a sign-in link.</p>
+          <label class="field-label" for="email-input">Email address</label>
+          <input type="email" id="email-input" name="email" placeholder="Your Gmail address" autocomplete="email" inputmode="email" required>
+          <button type="submit" class="btn" id="email-submit">Send Sign-In Link</button>
+        </form>
+      </section>
+
+      <!-- Sent state -->
+      <section id="state-sent" class="state center">
+        <div class="sent-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11z" stroke="#5B4300" stroke-width="1.8"/>
+            <path d="M4 6l8 6 8-6" stroke="#5B4300" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="msg"><strong>Link sent!</strong></p>
+        <p class="msg" style="margin-top:8px;">Check your Gmail and tap the link to finish signing in.</p>
+        <p class="small" style="margin-top:12px;">The link will open this page again and take you straight back to the app. Keep this tab open if you can.</p>
+      </section>
+
+      <!-- Returning state -->
+      <section id="state-returning" class="state center">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="msg"><strong>Returning to the app…</strong></p>
+        <p class="small" style="margin-top:8px;">If the app does not open automatically, tap the button below.</p>
+        <a class="btn" id="btn-return-app" href="#">Return to the App</a>
+      </section>
+
+      <!-- Error state -->
+      <section id="state-error" class="state">
+        <div class="error-box" id="error-text" role="alert">Something went wrong. Please try again.</div>
+        <button type="button" class="btn" id="btn-error-action" style="display:none;">Try Again</button>
+      </section>
+
+      <p class="small footer-note">Secure sign-in powered by Firebase.</p>
+    </div>
+  </main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = { apiKey: "AIzaSyBwgBI0vunSSxYAjrYjdbPAUa2F_DBwEfo", authDomain: "jrk-mobile-ic-checker.firebaseapp.com", projectId: "jrk-mobile-ic-checker" };
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const params = new URLSearchParams(window.location.search);
+const mode = params.get("mode");
+
+// ---- State handling -------------------------------------------------------
+const stateIds = ["state-loading", "state-choice", "state-email", "state-sent", "state-returning", "state-error"];
+function showState(id) {
+  stateIds.forEach(function (s) {
+    document.getElementById(s).classList.toggle("active", s === id);
+  });
+}
+function showLoading(text) {
+  document.getElementById("loading-text").textContent = text || "Please wait…";
+  showState("state-loading");
+}
+function showError(message, actionLabel, actionFn) {
+  document.getElementById("error-text").textContent = message;
+  const btn = document.getElementById("btn-error-action");
+  if (actionLabel && actionFn) {
+    btn.textContent = actionLabel;
+    btn.style.display = "";
+    btn.onclick = actionFn;
+  } else {
+    btn.style.display = "none";
+    btn.onclick = null;
+  }
+  showState("state-error");
+}
+function genericError() {
+  showError("Something went wrong. Please try again.", "Try Again", function () {
+    window.location.href = window.location.pathname;
+  });
+}
+
+// ---- Handback to the app --------------------------------------------------
+let handedBack = false;
+async function handback(user) {
+  if (handedBack || !user) return;
+  handedBack = true;
+  try {
+    const idToken = await user.getIdToken();
+    const refreshToken = user.refreshToken;
+    const deepLink = "jrkicchecker://auth#i=" + encodeURIComponent(idToken) + "&r=" + encodeURIComponent(refreshToken);
+    document.getElementById("btn-return-app").setAttribute("href", deepLink);
+    showState("state-returning");
+    location.replace(deepLink);
+  } catch (e) {
+    handedBack = false;
+    genericError();
+  }
+}
+
+// Main completion path for both flows.
+onAuthStateChanged(auth, function (user) {
+  if (user) {
+    handback(user);
+  }
+});
+
+// ---- Email-link completion (checked on every load, any mode) --------------
+let completingEmailLink = false;
+let emailLinkNeedsEmail = false;
+
+async function completeEmailLink(email) {
+  completingEmailLink = true;
+  showLoading("Finishing your sign-in…");
+  try {
+    await signInWithEmailLink(auth, email, window.location.href);
+    // Completion continues via onAuthStateChanged -> handback().
+  } catch (e) {
+    completingEmailLink = false;
+    if (e && e.code === "auth/invalid-action-code") {
+      showError("The sign-in link is invalid or has expired. Please request a new link.", "Request a New Link", function () {
+        emailLinkNeedsEmail = false;
+        showEmailForm(false);
+      });
+    } else {
+      genericError();
+    }
+  }
+}
+
+function showEmailForm(forCompletion) {
+  emailLinkNeedsEmail = !!forCompletion;
+  const note = document.getElementById("email-form-note");
+  const submit = document.getElementById("email-submit");
+  if (forCompletion) {
+    note.textContent = "Enter the same Gmail address to finish signing in.";
+    submit.textContent = "Finish Signing In";
+  } else {
+    note.textContent = "Enter your Gmail address and we will send you a sign-in link.";
+    submit.textContent = "Send Sign-In Link";
+  }
+  showState("state-email");
+  setTimeout(function () { document.getElementById("email-input").focus(); }, 60);
+}
+
+// ---- Email form submit ----------------------------------------------------
+document.getElementById("email-form").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  const input = document.getElementById("email-input");
+  const email = (input.value || "").trim();
+  if (!email || input.validity && !input.validity.valid) {
+    showError("Please enter a valid email address.", "Back", function () { showEmailForm(emailLinkNeedsEmail); });
+    return;
+  }
+
+  if (emailLinkNeedsEmail) {
+    localStorage.setItem("auEmailLink", email);
+    await completeEmailLink(email);
+    return;
+  }
+
+  const submit = document.getElementById("email-submit");
+  submit.disabled = true;
+  submit.textContent = "Sending…";
+  try {
+    await sendSignInLinkToEmail(auth, email, { url: window.location.origin + window.location.pathname, handleCodeInApp: true });
+    localStorage.setItem("auEmailLink", email);
+    showState("state-sent");
+  } catch (e) {
+    submit.disabled = false;
+    submit.textContent = "Send Sign-In Link";
+    genericError();
+  }
+});
+
+// ---- Google flow ------------------------------------------------------------
+async function startGoogleRedirect() {
+  sessionStorage.setItem("auGoogleStarted", "1");
+  showLoading("Opening Google sign-in…");
+  try {
+    await signInWithRedirect(auth, new GoogleAuthProvider());
+  } catch (e) {
+    sessionStorage.removeItem("auGoogleStarted");
+    genericError();
+  }
+}
+
+async function runGoogleFlow() {
+  showLoading("Opening Google sign-in…");
+  let redirectResult = null;
+  try {
+    redirectResult = await getRedirectResult(auth);
+  } catch (e) {
+    // A failed redirect result falls through to the flag check / error below.
+    redirectResult = null;
+  }
+  if (redirectResult && redirectResult.user) {
+    // Handback happens via onAuthStateChanged.
+    handback(redirectResult.user);
+    return;
+  }
+  if (auth.currentUser) {
+    handback(auth.currentUser);
+    return;
+  }
+  if (!sessionStorage.getItem("auGoogleStarted")) {
+    await startGoogleRedirect();
+  } else {
+    showError("Google sign-in did not complete. Please try again.", "Try Again", function () {
+      sessionStorage.removeItem("auGoogleStarted");
+      startGoogleRedirect();
+    });
+  }
+}
+
+// ---- Choice UI --------------------------------------------------------------
+document.getElementById("btn-choice-google").addEventListener("click", function () {
+  const url = new URL(window.location.href);
+  url.searchParams.set("mode", "google");
+  window.location.href = url.toString();
+});
+document.getElementById("btn-choice-email").addEventListener("click", function () {
+  const url = new URL(window.location.href);
+  url.searchParams.set("mode", "emaillink");
+  window.location.href = url.toString();
+});
+
+// ---- Entry point --------------------------------------------------------------
+(function init() {
+  // Email-link completion takes priority on any load / any mode.
+  if (isSignInWithEmailLink(auth, window.location.href)) {
+    const savedEmail = localStorage.getItem("auEmailLink");
+    if (savedEmail) {
+      completeEmailLink(savedEmail);
+    } else {
+      showEmailForm(true);
+    }
+    return;
+  }
+
+  if (mode === "google") {
+    runGoogleFlow();
+  } else if (mode === "emaillink") {
+    showEmailForm(false);
+  } else {
+    showState("state-choice");
+  }
+})();
+</script>
+</body>
+</html>
