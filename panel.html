@@ -164,6 +164,8 @@
   label.f:first-of-type{margin-top:4px}
   textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:15.5px;
     font-family:inherit;font-weight:600;color:var(--brown);background:#FFFDF4;min-height:74px;resize:vertical}
+  input.txt{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:16px;
+    font-family:inherit;font-weight:700;color:var(--brown);background:#FFFDF4}
   .who{text-align:center;font-size:13px;color:var(--muted);font-weight:700;margin-top:14px}
   .private{text-align:center;padding:10px 0 4px}
   .private h2{color:var(--danger);font-family:"Archivo Black",sans-serif;font-size:15px}
@@ -354,6 +356,13 @@
       </div>
 
       <div class="card">
+        <h3>Code Count Shown to Users</h3>
+        <label class="f" for="inCodeCount">Total codes text — users see this in the app</label>
+        <input class="txt" type="text" id="inCodeCount" placeholder="10K+">
+        <p class="who" style="text-align:left;margin-top:8px">Example: 10K+ — the real count is shown only on your Dashboard.</p>
+      </div>
+
+      <div class="card">
         <h3>App Features</h3>
         <div class="row">
           <div class="lab"><b>AI Scan</b><span>Online AI reading during photo scan</span></div>
@@ -390,7 +399,7 @@ const FS_BASE = "https://firestore.googleapis.com/v1/projects/jrk-mobile-ic-chec
 const DOC_URL = FS_BASE + "/config/app";
 const COLL_URL = FS_BASE + "/config?documentId=app";
 const USERS_URL = FS_BASE + "/users?pageSize=300";
-const FIELDS = ["maintenance", "announcement", "aiScan", "photoScan", "billSection", "whatsapp", "updateNotice", "cfgV"];
+const FIELDS = ["maintenance", "announcement", "aiScan", "photoScan", "billSection", "whatsapp", "updateNotice", "codeCountText", "cfgV"];
 
 const app = initializeApp(firebaseConfig);
 const auth = initializeAuth(app, { persistence: indexedDBLocalPersistence, popupRedirectResolver: browserPopupRedirectResolver });
@@ -469,7 +478,7 @@ onAuthStateChanged(auth, async user => {
 
 /* ---------- app controls: config/app (unchanged flow) ---------- */
 function parseDoc(doc) {
-  const c = { maintenance: false, announcement: "", aiScan: true, photoScan: true, billSection: true, whatsapp: true, updateNotice: "", cfgV: 0 };
+  const c = { maintenance: false, announcement: "", aiScan: true, photoScan: true, billSection: true, whatsapp: true, updateNotice: "", codeCountText: "10K+", cfgV: 0 };
   const f = (doc && doc.fields) || {};
   const bv = k => (f[k] && typeof f[k].booleanValue === "boolean") ? f[k].booleanValue : null;
   const sv = k => (f[k] && typeof f[k].stringValue === "string") ? f[k].stringValue : null;
@@ -481,6 +490,7 @@ function parseDoc(doc) {
   if ((v = bv("billSection")) !== null) c.billSection = v;
   if ((v = bv("whatsapp")) !== null) c.whatsapp = v;
   if ((v = sv("updateNotice")) !== null) c.updateNotice = v;
+  if ((v = sv("codeCountText")) !== null) c.codeCountText = v;
   if (f.cfgV && f.cfgV.integerValue != null) c.cfgV = parseInt(f.cfgV.integerValue, 10) || 0;
   return c;
 }
@@ -489,6 +499,7 @@ function fillForm(c) {
   $("swMaintenance").checked = !!c.maintenance;
   $("inAnnouncement").value = c.announcement || "";
   $("inUpdateNotice").value = c.updateNotice || "";
+  $("inCodeCount").value = c.codeCountText || "10K+";
   $("swAiScan").checked = c.aiScan !== false;
   $("swPhotoScan").checked = c.photoScan !== false;
   $("swBillSection").checked = c.billSection !== false;
@@ -534,6 +545,7 @@ $("saveBtn").addEventListener("click", async () => {
     billSection: { booleanValue: $("swBillSection").checked },
     whatsapp: { booleanValue: $("swWhatsapp").checked },
     updateNotice: { stringValue: $("inUpdateNotice").value },
+    codeCountText: { stringValue: $("inCodeCount").value.trim() || "10K+" },
     cfgV: { integerValue: String(newV) }
   }};
   try {
