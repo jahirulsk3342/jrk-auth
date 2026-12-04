@@ -13,7 +13,7 @@
   :root{
     --cream:#FDF7E7; --gold:#E3A81C; --gold2:#F2C230; --golddeep:#9C6E06;
     --brown:#38200E; --brown2:#5C3A1E; --muted:#8A6A48; --line:#EED9A0;
-    --card:#FFFFFF; --danger:#B3261E;
+    --card:#FFFFFF; --danger:#B3261E; --green:#0E7A3A;
   }
   *{box-sizing:border-box}
   body{
@@ -24,22 +24,118 @@
       var(--cream);
     min-height:100dvh;-webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:560px;margin:0 auto;padding:22px 16px 40px}
-  .brand{display:flex;align-items:center;gap:12px;justify-content:center;text-align:left}
+  .hidden{display:none !important}
+  button{font-family:inherit}
+  /* ---------- login / private ---------- */
+  .login-wrap{max-width:480px;margin:0 auto;padding:34px 16px 40px}
+  .brand{display:flex;align-items:center;gap:12px;justify-content:center}
   .mark{width:46px;height:46px;border-radius:13px;flex:0 0 46px;display:grid;place-items:center;color:#4A2C14;
     background:linear-gradient(145deg,#FFF0B3,#FFD54F 45%,#E3A81C 90%);border:1.5px solid #C78F0A;
     box-shadow:0 8px 18px rgba(199,143,10,.28), inset 0 1px 0 #FFFBEA}
   .brand h1{font-family:"Archivo Black",sans-serif;font-size:19px;margin:0;letter-spacing:.01em}
   .brand p{margin:2px 0 0;font-size:11px;font-weight:800;letter-spacing:.22em;color:var(--golddeep)}
-  .card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 16px;margin-top:16px;
-    box-shadow:0 18px 40px rgba(156,110,6,.14), 0 4px 14px rgba(156,110,6,.08);position:relative;overflow:hidden}
-  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#FFD54F,#E3A81C,#FFF0B3,#E3A81C,#FFD54F)}
-  .card h2{font-family:"Archivo Black",sans-serif;font-size:15px;margin:2px 0 6px;letter-spacing:.02em}
-  .sub{font-size:13.5px;color:var(--brown2);line-height:1.55;font-weight:600;margin:0}
   .google{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1.5px solid var(--line);
-    border-radius:14px;padding:14px;font-size:16px;font-weight:800;color:var(--brown);cursor:pointer;font-family:inherit}
+    border-radius:14px;padding:14px;font-size:16px;font-weight:800;color:var(--brown);cursor:pointer}
   .google:active{transform:scale(.985)}
-  /* switches */
+  /* ---------- app shell ---------- */
+  .appbar{position:fixed;top:0;left:0;right:0;z-index:60;height:60px;display:flex;align-items:center;gap:10px;
+    padding:0 12px;background:rgba(255,253,244,.92);backdrop-filter:blur(8px);
+    border-bottom:1.5px solid var(--line);box-shadow:0 6px 18px rgba(156,110,6,.10)}
+  .iconbtn{width:42px;height:42px;flex:0 0 42px;border:1.5px solid var(--line);background:#fff;border-radius:12px;
+    display:grid;place-items:center;color:var(--brown);cursor:pointer}
+  .iconbtn:active{transform:scale(.96)}
+  .appbar-brand{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+  .appbar-brand .mark{width:38px;height:38px;flex-basis:38px;border-radius:11px}
+  .appbar-brand b{display:block;font-family:"Archivo Black",sans-serif;font-size:14.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .appbar-brand span{display:block;font-size:9.5px;font-weight:800;letter-spacing:.22em;color:var(--golddeep)}
+  .appbar-user{font-size:11.5px;font-weight:800;color:var(--brown2);background:#FFF6D6;border:1.5px solid var(--line);
+    border-radius:99px;padding:6px 10px;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .scrim{position:fixed;inset:0;z-index:70;background:rgba(56,32,14,.45);opacity:0;pointer-events:none;transition:opacity .22s}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;left:0;bottom:0;z-index:80;width:284px;max-width:84vw;background:#FFFDF4;
+    border-right:1.5px solid var(--line);transform:translateX(-106%);transition:transform .25s ease;
+    display:flex;flex-direction:column;box-shadow:18px 0 40px rgba(56,32,14,.18)}
+  .drawer.on{transform:translateX(0)}
+  .drawer-head{margin:14px;padding:16px 14px;border-radius:16px;color:var(--brown);
+    background:linear-gradient(150deg,#FFF0B3,#FFD54F 55%,#E3A81C);border:1.5px solid #C78F0A;
+    box-shadow:0 10px 22px rgba(199,143,10,.25), inset 0 1px 0 #FFFBEA}
+  .drawer-head .mark{background:rgba(255,255,255,.55);border-color:rgba(156,110,6,.5);box-shadow:none}
+  .drawer-head b{display:block;font-family:"Archivo Black",sans-serif;font-size:15.5px;margin-top:10px}
+  .drawer-head span{display:block;font-size:12px;font-weight:700;color:var(--brown2);margin-top:3px;word-break:break-all}
+  .drawer nav{padding:4px 10px;display:flex;flex-direction:column;gap:4px}
+  .nav-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-left:4px solid transparent;
+    padding:13px 12px;border-radius:12px;font-size:15.5px;font-weight:800;color:var(--brown2);cursor:pointer}
+  .nav-item svg{flex:0 0 21px;color:var(--muted)}
+  .nav-item.active{background:#FFF3C4;color:var(--brown);border-left-color:var(--gold)}
+  .nav-item.active svg{color:var(--golddeep)}
+  .drawer-foot{margin-top:auto;padding:14px;border-top:1.5px dashed #F0DFA6}
+  .signout{width:100%;background:#fff;border:1.5px solid var(--line);color:var(--brown2);border-radius:12px;
+    padding:12px;font-size:14.5px;font-weight:800;cursor:pointer}
+  .main{max-width:720px;margin:0 auto;padding:78px 14px 48px}
+  .page-head h2{font-family:"Archivo Black",sans-serif;font-size:21px;margin:2px 0 4px}
+  .page-head p{margin:0;font-size:13.5px;color:var(--muted);font-weight:700}
+  /* ---------- cards & stats ---------- */
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 16px;margin-top:16px;
+    box-shadow:0 18px 40px rgba(156,110,6,.13), 0 4px 14px rgba(156,110,6,.07);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#FFD54F,#E3A81C,#FFF0B3,#E3A81C,#FFD54F)}
+  .card h3{font-family:"Archivo Black",sans-serif;font-size:14.5px;margin:2px 0 10px;letter-spacing:.02em}
+  .sub{font-size:13.5px;color:var(--brown2);line-height:1.55;font-weight:600;margin:0}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  @media (min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 14px;position:relative;overflow:hidden;
+    box-shadow:0 10px 24px rgba(156,110,6,.10)}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#FFD54F,#E3A81C)}
+  .stat-num{display:block;font-family:"Archivo Black",sans-serif;font-size:30px;line-height:1.05}
+  .stat-lab{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-top:5px;text-transform:uppercase}
+  .empty{font-size:14px;color:var(--muted);font-weight:700;margin:6px 0 2px}
+  .cityrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1.5px dashed #F0DFA6}
+  .cityrow:first-of-type{border-top:none}
+  .cityname{flex:1;font-size:15px;font-weight:800}
+  .countpill{background:#FFF3C4;border:1.5px solid var(--line);color:var(--brown);border-radius:99px;
+    font-size:13px;font-weight:800;padding:3px 11px}
+  /* ---------- users ---------- */
+  .search{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--line);border-radius:14px;
+    padding:0 13px;margin-top:14px;box-shadow:0 8px 20px rgba(156,110,6,.08)}
+  .search svg{flex:0 0 19px;color:var(--muted)}
+  .search input{flex:1;border:none;outline:none;background:none;font-family:inherit;font-size:15.5px;font-weight:600;
+    color:var(--brown);min-height:50px}
+  .userrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);
+    border-radius:16px;padding:13px 14px;margin-top:11px;cursor:pointer;box-shadow:0 8px 20px rgba(156,110,6,.08)}
+  .userrow:active{transform:scale(.99)}
+  .avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:grid;place-items:center;
+    font-family:"Archivo Black",sans-serif;font-size:18px;color:#4A2C14;
+    background:linear-gradient(145deg,#FFF0B3,#FFD54F 50%,#E3A81C);border:1.5px solid #C78F0A}
+  .avatar.lg{width:60px;height:60px;flex-basis:60px;font-size:24px}
+  .uinfo{flex:1;min-width:0}
+  .uname{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .uname b{font-size:15.5px;font-weight:800}
+  .umeta{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .idchip{background:#FFF6D6;border:1.5px solid var(--line);border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:800;color:var(--brown2)}
+  .pill{border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:800;letter-spacing:.02em;flex:0 0 auto}
+  .pill.on{background:#E5F4EA;color:var(--green);border:1.5px solid #BFE3CC}
+  .pill.off{background:#FDECEA;color:var(--danger);border:1.5px solid #F3C1BC}
+  .kv{display:flex;gap:10px;padding:10px 0;border-top:1.5px dashed #F0DFA6;font-size:14.5px}
+  .kv:first-of-type{border-top:none}
+  .kv span{flex:0 0 108px;color:var(--muted);font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+  .kv b{flex:1;font-weight:700;word-break:break-all}
+  .backbtn{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);color:var(--brown);
+    border-radius:12px;padding:10px 14px;font-size:14px;font-weight:800;cursor:pointer}
+  /* ---------- buttons / forms ---------- */
+  .btn-gold{width:100%;margin-top:18px;border:1.5px solid #B97E04;color:var(--brown);border-radius:14px;padding:15px;
+    font-family:"Archivo Black",sans-serif;font-size:16px;letter-spacing:.02em;cursor:pointer;
+    background:linear-gradient(180deg,#FFE57A,#F2C230 55%,#E3A81C);box-shadow:0 12px 24px rgba(199,143,10,.30), inset 0 1.5px 0 #FFFBEA}
+  .btn-gold:active{transform:scale(.985)} .btn-gold[disabled]{opacity:.6;cursor:wait}
+  .btn-danger{width:100%;border:1.5px solid #8C1D18;background:linear-gradient(180deg,#D43A30,#B3261E);color:#fff;border-radius:14px;
+    padding:14px;font-size:15.5px;font-weight:800;cursor:pointer;font-family:inherit}
+  .btn-danger:active{transform:scale(.985)} .btn-danger[disabled]{opacity:.6;cursor:wait}
+  .btn-gold-soft{width:100%;border:1.5px solid #B97E04;background:linear-gradient(180deg,#FFE57A,#F2C230);color:var(--brown);
+    border-radius:14px;padding:14px;font-size:15.5px;font-weight:800;cursor:pointer;font-family:inherit}
+  .ghost{width:100%;margin-top:10px;background:#fff;border:1.5px solid var(--line);color:var(--brown2);border-radius:14px;
+    padding:12px;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit}
+  .status{min-height:22px;text-align:center;font-size:14px;font-weight:700;margin:12px 0 0;line-height:1.5}
+  .status.ok{color:var(--green)} .status.err{color:var(--danger)} .status.dim{color:var(--muted)}
+  .status.left{text-align:left}
+  /* switches (kept from the panel design language) */
   .row{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1.5px dashed #F0DFA6}
   .row:first-of-type{border-top:none}
   .row .lab{flex:1}
@@ -58,28 +154,19 @@
   .warn{display:flex;gap:9px;align-items:flex-start;background:#FDECEA;border:1.5px solid #F3C1BC;color:var(--danger);
     border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:700;line-height:1.5;margin-top:12px}
   .mnt-state{font-family:"Archivo Black",sans-serif;font-size:14px;letter-spacing:.06em}
-  .mnt-state.on{color:var(--danger)} .mnt-state.off{color:#0E7A3A}
+  .mnt-state.on{color:var(--danger)} .mnt-state.off{color:var(--green)}
   label.f{display:block;font-size:13px;font-weight:800;color:var(--brown2);margin:14px 0 6px;letter-spacing:.02em}
   label.f:first-of-type{margin-top:4px}
-  input[type="text"],textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:15.5px;
-    font-family:inherit;font-weight:600;color:var(--brown);background:#FFFDF4;min-height:48px}
-  textarea{min-height:74px;resize:vertical}
-  .save{width:100%;margin-top:18px;border:1.5px solid #B97E04;color:var(--brown);border-radius:14px;padding:15px;
-    font-family:"Archivo Black",sans-serif;font-size:16px;letter-spacing:.02em;cursor:pointer;
-    background:linear-gradient(180deg,#FFE57A,#F2C230 55%,#E3A81C);box-shadow:0 12px 24px rgba(199,143,10,.30), inset 0 1.5px 0 #FFFBEA}
-  .save:active{transform:scale(.985)} .save[disabled]{opacity:.6;cursor:wait}
-  .ghost{width:100%;margin-top:10px;background:none;border:1.5px solid var(--line);color:var(--brown2);border-radius:14px;
-    padding:12px;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit}
-  .status{min-height:22px;text-align:center;font-size:14px;font-weight:700;margin:12px 0 0;line-height:1.5}
-  .status.ok{color:#0E7A3A} .status.err{color:var(--danger)} .status.dim{color:var(--muted)}
+  textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:15.5px;
+    font-family:inherit;font-weight:600;color:var(--brown);background:#FFFDF4;min-height:74px;resize:vertical}
   .who{text-align:center;font-size:13px;color:var(--muted);font-weight:700;margin-top:14px}
-  .hidden{display:none !important}
   .private{text-align:center;padding:10px 0 4px}
-  .private h2{color:var(--danger)}
+  .private h2{color:var(--danger);font-family:"Archivo Black",sans-serif;font-size:15px}
 </style>
 </head>
 <body>
-<div class="wrap">
+<!-- LOGIN -->
+<div id="loginView" class="login-wrap">
   <div class="brand">
     <div class="mark" aria-hidden="true">
       <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
@@ -92,10 +179,8 @@
       <p>ADMIN PANEL</p>
     </div>
   </div>
-
-  <!-- LOGIN -->
-  <section id="loginView" class="card">
-    <h2>Owner Login</h2>
+  <section class="card">
+    <h3>Owner Login</h3>
     <p class="sub">This panel controls the live app for every user. Sign in with the owner Google account to continue.</p>
     <div style="height:14px"></div>
     <button class="google" id="googleBtn" type="button">
@@ -104,65 +189,189 @@
     </button>
     <p class="status err" id="loginStatus"></p>
   </section>
+</div>
 
-  <!-- PRIVATE -->
-  <section id="privateView" class="card private hidden">
+<!-- PRIVATE -->
+<div id="privateView" class="login-wrap hidden">
+  <section class="card private">
     <h2>Private Panel</h2>
     <p class="sub">This panel is private.</p>
   </section>
+</div>
 
-  <!-- PANEL -->
-  <section id="panelView" class="hidden">
-    <!-- MAINTENANCE: always at the very top -->
-    <div class="card">
-      <div class="row" style="border-top:none;padding-top:2px">
-        <div class="lab">
-          <b style="font-size:18px">Maintenance Mode</b>
-          <span class="mnt-state off" id="mntState">OFF — app is open for everyone</span>
+<!-- APP SHELL -->
+<div id="shellView" class="hidden">
+  <header class="appbar">
+    <button class="iconbtn" id="menuBtn" type="button" aria-label="Open menu">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="appbar-brand">
+      <div class="mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/>
+          <path d="M9 6V3M15 6V3M9 21v-3M15 21v-3M6 9H3M6 15H3M21 9h-3M21 15h-3"/>
+        </svg>
+      </div>
+      <div><b>JRK Mobile iC Checker</b><span>ADMIN PANEL</span></div>
+    </div>
+    <div class="appbar-user" id="appbarUser"></div>
+  </header>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-label="Panel menu">
+    <div class="drawer-head">
+      <div class="mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/>
+          <path d="M9 6V3M15 6V3M9 21v-3M15 21v-3M6 9H3M6 15H3M21 9h-3M21 15h-3"/>
+        </svg>
+      </div>
+      <b>Admin Panel</b>
+      <span id="drawerEmail"></span>
+    </div>
+    <nav>
+      <button class="nav-item" type="button" data-nav="dashboard">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-item" type="button" data-nav="users">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15.3c1.5.7 2.4 2 2.7 4.2"/></svg>
+        Users
+      </button>
+      <button class="nav-item" type="button" data-nav="controls">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>
+        App Controls
+      </button>
+    </nav>
+    <div class="drawer-foot">
+      <button class="signout" id="signOutBtn" type="button">Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view">
+      <div class="page-head"><h2>Dashboard</h2><p>Your app members at a glance</p></div>
+      <div class="stats">
+        <div class="stat"><span class="stat-num" id="stTotal">–</span><span class="stat-lab">Total Users</span></div>
+        <div class="stat"><span class="stat-num" id="stToday">–</span><span class="stat-lab">New Today</span></div>
+        <div class="stat"><span class="stat-num" id="stYday">–</span><span class="stat-lab">New Yesterday</span></div>
+        <div class="stat"><span class="stat-num" id="stWeek">–</span><span class="stat-lab">Last 7 Days</span></div>
+      </div>
+      <p class="status left" id="dashStatus"></p>
+      <div class="card">
+        <h3>Users by City</h3>
+        <div id="cityList"><p class="empty">No users yet.</p></div>
+      </div>
+      <div class="card">
+        <h3>Newest Members</h3>
+        <div id="newList"><p class="empty">No users yet.</p></div>
+      </div>
+      <button class="ghost" id="dashRefresh" type="button">Refresh</button>
+    </section>
+
+    <!-- USERS -->
+    <section id="view-users" class="view hidden">
+      <div class="page-head"><h2>Users</h2><p id="usersCount">All registered accounts</p></div>
+      <div class="search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input type="text" id="userSearch" placeholder="Search name, Account ID, email or mobile" autocomplete="off">
+      </div>
+      <p class="status left" id="usersStatus"></p>
+      <div id="userList"></div>
+      <button class="ghost" id="usersRefresh" type="button">Refresh</button>
+    </section>
+
+    <!-- USER DETAIL -->
+    <section id="view-detail" class="view hidden">
+      <button class="backbtn" id="detailBack" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+        All Users
+      </button>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div class="avatar lg" id="dAvatar">?</div>
+          <div class="uinfo">
+            <div class="uname"><b id="dName" style="font-size:18px">—</b><span class="pill on" id="dPill">Active</span></div>
+            <div style="margin-top:6px"><span class="idchip" id="dChip">Account ID: —</span></div>
+          </div>
         </div>
-        <label class="sw big"><input type="checkbox" id="swMaintenance"><span class="tr"></span></label>
       </div>
-      <div class="warn">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 19px;margin-top:1px"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
-        <span>When ON, the app will not open for anyone. Every user will see the maintenance screen until you turn it OFF.</span>
+      <div class="card">
+        <h3>Account Details</h3>
+        <div id="detailRows"></div>
       </div>
-    </div>
+      <div class="card">
+        <h3>Cloud Backup</h3>
+        <p class="sub" id="detailBackup">—</p>
+      </div>
+      <div class="card">
+        <h3>Actions</h3>
+        <button class="btn-danger" id="suspBtn" type="button">Suspend Account</button>
+        <div style="height:10px"></div>
+        <button class="ghost" id="delBtn" type="button" style="color:var(--danger);border-color:#F3C1BC;margin-top:0">Delete Account</button>
+        <p class="status" id="detailStatus"></p>
+      </div>
+      <div class="card hidden" id="delConfirm">
+        <h3 style="color:var(--danger)">Delete this account?</h3>
+        <p class="sub" id="delConfirmTxt"></p>
+        <div style="height:12px"></div>
+        <button class="btn-danger" id="delYes" type="button">Delete permanently</button>
+        <button class="ghost" id="delNo" type="button">Cancel</button>
+        <p class="status" id="delStatus"></p>
+      </div>
+    </section>
 
-    <!-- MESSAGES -->
-    <div class="card">
-      <h2>Messages for Users</h2>
-      <label class="f" for="inAnnouncement">Announcement (shows at the top of the Home screen)</label>
-      <textarea id="inAnnouncement" placeholder="Example: New IC codes added today."></textarea>
-      <label class="f" for="inUpdateNotice">Update Notice (shows in the app Settings)</label>
-      <textarea id="inUpdateNotice" placeholder="Example: A new version is coming this week."></textarea>
-    </div>
+    <!-- APP CONTROLS -->
+    <section id="view-controls" class="view hidden">
+      <div class="page-head"><h2>App Controls</h2><p>Live switches for every user of the app</p></div>
+      <div class="card">
+        <div class="row" style="border-top:none;padding-top:2px">
+          <div class="lab">
+            <b style="font-size:18px">Maintenance Mode</b>
+            <span class="mnt-state off" id="mntState">OFF — app is open for everyone</span>
+          </div>
+          <label class="sw big"><input type="checkbox" id="swMaintenance"><span class="tr"></span></label>
+        </div>
+        <div class="warn">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 19px;margin-top:1px"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+          <span>When ON, the app will not open for anyone. Every user will see the maintenance screen until you turn it OFF.</span>
+        </div>
+      </div>
 
-    <!-- FEATURE SWITCHES -->
-    <div class="card">
-      <h2>App Features</h2>
-      <div class="row">
-        <div class="lab"><b>AI Scan</b><span>Online AI reading during photo scan</span></div>
-        <label class="sw"><input type="checkbox" id="swAiScan"><span class="tr"></span></label>
+      <div class="card">
+        <h3>Messages for Users</h3>
+        <label class="f" for="inAnnouncement">Announcement (shows at the top of the Home screen)</label>
+        <textarea id="inAnnouncement" placeholder="Example: New IC codes added today."></textarea>
+        <label class="f" for="inUpdateNotice">Update Notice (shows in the app Settings)</label>
+        <textarea id="inUpdateNotice" placeholder="Example: A new version is coming this week."></textarea>
       </div>
-      <div class="row">
-        <div class="lab"><b>Photo Scan</b><span>Take Photo — Scan Photo entry on the Scan screen</span></div>
-        <label class="sw"><input type="checkbox" id="swPhotoScan"><span class="tr"></span></label>
-      </div>
-      <div class="row">
-        <div class="lab"><b>Bill Section</b><span>Show or hide the Bill tab in the app</span></div>
-        <label class="sw"><input type="checkbox" id="swBillSection"><span class="tr"></span></label>
-      </div>
-      <div class="row">
-        <div class="lab"><b>WhatsApp Button</b><span>Show or hide the WhatsApp share buttons in the app</span></div>
-        <label class="sw"><input type="checkbox" id="swWhatsapp"><span class="tr"></span></label>
-      </div>
-    </div>
 
-    <button class="save" id="saveBtn" type="button">Save Settings</button>
-    <p class="status" id="saveStatus"></p>
-    <p class="who" id="whoLine"></p>
-    <button class="ghost" id="signOutBtn" type="button">Sign Out</button>
-  </section>
+      <div class="card">
+        <h3>App Features</h3>
+        <div class="row">
+          <div class="lab"><b>AI Scan</b><span>Online AI reading during photo scan</span></div>
+          <label class="sw"><input type="checkbox" id="swAiScan"><span class="tr"></span></label>
+        </div>
+        <div class="row">
+          <div class="lab"><b>Photo Scan</b><span>Take Photo — Scan Photo entry on the Scan screen</span></div>
+          <label class="sw"><input type="checkbox" id="swPhotoScan"><span class="tr"></span></label>
+        </div>
+        <div class="row">
+          <div class="lab"><b>Bill Section</b><span>Show or hide the Bill tab in the app</span></div>
+          <label class="sw"><input type="checkbox" id="swBillSection"><span class="tr"></span></label>
+        </div>
+        <div class="row">
+          <div class="lab"><b>WhatsApp Button</b><span>Show or hide the WhatsApp share buttons in the app</span></div>
+          <label class="sw"><input type="checkbox" id="swWhatsapp"><span class="tr"></span></label>
+        </div>
+      </div>
+
+      <button class="btn-gold" id="saveBtn" type="button">Save Settings</button>
+      <p class="status" id="saveStatus"></p>
+      <p class="who" id="whoLine"></p>
+    </section>
+  </main>
 </div>
 
 <script type="module">
@@ -171,8 +380,10 @@ import { initializeAuth, indexedDBLocalPersistence, browserPopupRedirectResolver
 
 const firebaseConfig = { apiKey: "AIzaSyBwgBI0vunSSxYAjrYjdbPAUa2F_DBwEfo", authDomain: "jrk-mobile-ic-checker.firebaseapp.com", projectId: "jrk-mobile-ic-checker" };
 const ADMIN_EMAIL = "jahiruljrkkhan@gmail.com";
-const DOC_URL = "https://firestore.googleapis.com/v1/projects/jrk-mobile-ic-checker/databases/(default)/documents/config/app";
-const COLL_URL = "https://firestore.googleapis.com/v1/projects/jrk-mobile-ic-checker/databases/(default)/documents/config?documentId=app";
+const FS_BASE = "https://firestore.googleapis.com/v1/projects/jrk-mobile-ic-checker/databases/(default)/documents";
+const DOC_URL = FS_BASE + "/config/app";
+const COLL_URL = FS_BASE + "/config?documentId=app";
+const USERS_URL = FS_BASE + "/users?pageSize=300";
 const FIELDS = ["maintenance", "announcement", "aiScan", "photoScan", "billSection", "whatsapp", "updateNotice", "cfgV"];
 
 const app = initializeApp(firebaseConfig);
@@ -180,12 +391,35 @@ const auth = initializeAuth(app, { persistence: indexedDBLocalPersistence, popup
 const $ = id => document.getElementById(id);
 let currentUser = null;
 let currentCfgV = 0;
+let USERS = [];
+let detailUid = null;
 
 function show(view) {
-  ["loginView", "privateView", "panelView"].forEach(v => $(v).classList.toggle("hidden", v !== view));
+  ["loginView", "privateView", "shellView"].forEach(v => $(v).classList.toggle("hidden", v !== view));
 }
-function setStatus(el, msg, cls) { el.textContent = msg || ""; el.className = "status" + (cls ? " " + cls : ""); }
+function setStatus(el, msg, cls) { if (el) { el.textContent = msg || ""; el.className = "status" + (el.classList.contains("left") ? " left" : "") + (cls ? " " + cls : ""); } }
+function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function fmtDate(ms) { if (!ms) return "—"; try { return new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return "—"; } }
+function fmtDateTime(ms) { if (!ms) return "—"; try { return new Date(ms).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }); } catch (e) { return "—"; } }
+function initial(name, email) { const s = String(name || email || "?").trim(); return s ? s.charAt(0).toUpperCase() : "?"; }
 
+/* ---------- drawer + navigation ---------- */
+function openDrawer() { $("drawer").classList.add("on"); $("scrim").classList.add("on"); }
+function closeDrawer() { $("drawer").classList.remove("on"); $("scrim").classList.remove("on"); }
+$("menuBtn").addEventListener("click", openDrawer);
+$("scrim").addEventListener("click", closeDrawer);
+function navTo(view) {
+  ["dashboard", "users", "detail", "controls"].forEach(v => {
+    const el = $("view-" + v); if (el) el.classList.toggle("hidden", v !== view);
+  });
+  const active = view === "detail" ? "users" : view;
+  document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.getAttribute("data-nav") === active));
+  closeDrawer();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll(".nav-item").forEach(b => b.addEventListener("click", () => navTo(b.getAttribute("data-nav"))));
+
+/* ---------- sign-in (popup first, redirect fallback) ---------- */
 $("googleBtn").addEventListener("click", async () => {
   setStatus($("loginStatus"), "Opening Google sign-in...", "");
   try {
@@ -211,7 +445,7 @@ getRedirectResult(auth).catch(e => {
 });
 
 onAuthStateChanged(auth, async user => {
-  if (!user) { currentUser = null; show("loginView"); return; }
+  if (!user) { currentUser = null; USERS = []; show("loginView"); return; }
   if ((user.email || "") !== ADMIN_EMAIL) {
     show("privateView");
     try { await signOut(auth); } catch (e) {}
@@ -219,10 +453,15 @@ onAuthStateChanged(auth, async user => {
   }
   currentUser = user;
   $("whoLine").textContent = "Signed in as " + user.email;
-  show("panelView");
+  $("appbarUser").textContent = user.email;
+  $("drawerEmail").textContent = user.email;
+  show("shellView");
+  navTo("dashboard");
   loadConfig();
+  loadUsers();
 });
 
+/* ---------- app controls: config/app (unchanged flow) ---------- */
 function parseDoc(doc) {
   const c = { maintenance: false, announcement: "", aiScan: true, photoScan: true, billSection: true, whatsapp: true, updateNotice: "", cfgV: 0 };
   const f = (doc && doc.fields) || {};
@@ -239,7 +478,6 @@ function parseDoc(doc) {
   if (f.cfgV && f.cfgV.integerValue != null) c.cfgV = parseInt(f.cfgV.integerValue, 10) || 0;
   return c;
 }
-
 function fillForm(c) {
   currentCfgV = c.cfgV || 0;
   $("swMaintenance").checked = !!c.maintenance;
@@ -251,7 +489,6 @@ function fillForm(c) {
   $("swWhatsapp").checked = c.whatsapp !== false;
   paintMntState();
 }
-
 function paintMntState() {
   const on = $("swMaintenance").checked;
   const el = $("mntState");
@@ -302,7 +539,6 @@ $("saveBtn").addEventListener("click", async () => {
       body: JSON.stringify(body)
     });
     if (r.status === 404) {
-      // Document does not exist yet — create it.
       r = await fetch(COLL_URL, {
         method: "POST",
         headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
@@ -316,6 +552,242 @@ $("saveBtn").addEventListener("click", async () => {
     setStatus($("saveStatus"), "Save failed. Check your internet and try again.", "err");
   }
   btn.disabled = false;
+});
+
+/* ---------- users data ---------- */
+function fsVal(v) {
+  if (!v) return undefined;
+  if (v.stringValue !== undefined) return v.stringValue;
+  if (v.booleanValue !== undefined) return v.booleanValue;
+  if (v.timestampValue !== undefined) return v.timestampValue;
+  if (v.integerValue !== undefined) return parseInt(v.integerValue, 10);
+  if (v.doubleValue !== undefined) return v.doubleValue;
+  return undefined;
+}
+function parseUserDoc(doc) {
+  const f = (doc && doc.fields) || {};
+  const g = k => fsVal(f[k]);
+  const uid = String((doc && doc.name) || "").split("/").pop();
+  let cms = Date.parse(g("createdAt") || "");
+  if (isNaN(cms) && doc && doc.createTime) cms = Date.parse(doc.createTime);
+  const dataStr = typeof g("data") === "string" ? g("data") : "";
+  return {
+    uid: uid,
+    name: g("name") || "", city: g("city") || "", country: g("country") || "",
+    countryFlag: g("countryFlag") || "", mobile: g("mobile") || "", email: g("email") || "",
+    accountId: g("accountId") || "", provider: g("provider") || "",
+    createdAt: isNaN(cms) ? 0 : cms,
+    suspended: g("suspended") === true,
+    hasData: dataStr.length > 0, dataStr: dataStr
+  };
+}
+async function loadUsers() {
+  setStatus($("dashStatus"), "Loading users…", "dim");
+  setStatus($("usersStatus"), "Loading users…", "dim");
+  try {
+    const token = await currentUser.getIdToken();
+    const r = await fetch(USERS_URL, { headers: { "Authorization": "Bearer " + token } });
+    if (r.status === 404) { USERS = []; }
+    else {
+      if (!r.ok) throw new Error("http " + r.status);
+      const j = await r.json();
+      USERS = (j.documents || []).map(parseUserDoc).sort((a, b) => b.createdAt - a.createdAt);
+    }
+    setStatus($("dashStatus"), "", "");
+    setStatus($("usersStatus"), "", "");
+    renderDashboard();
+    renderUsers();
+    if (detailUid) { const u = USERS.find(x => x.uid === detailUid); if (u) renderDetail(u); }
+  } catch (e) {
+    setStatus($("dashStatus"), "Could not load users. Check your internet and tap Refresh.", "err");
+    setStatus($("usersStatus"), "Could not load users. Check your internet and tap Refresh.", "err");
+  }
+}
+$("dashRefresh").addEventListener("click", loadUsers);
+$("usersRefresh").addEventListener("click", loadUsers);
+
+function userRowHtml(u, metaLine) {
+  return '<button class="userrow" type="button" data-uid="' + esc(u.uid) + '">'
+    + '<span class="avatar">' + esc(initial(u.name, u.email)) + '</span>'
+    + '<span class="uinfo"><span class="uname"><b>' + esc(u.name || "No name") + '</b>'
+    + (u.accountId ? '<span class="idchip">' + esc(u.accountId) + '</span>' : '')
+    + '</span><span class="umeta">' + esc(metaLine) + '</span></span>'
+    + '<span class="pill ' + (u.suspended ? "off" : "on") + '">' + (u.suspended ? "Suspended" : "Active") + '</span>'
+    + '</button>';
+}
+function bindUserRows(root) {
+  root.querySelectorAll(".userrow").forEach(b => b.addEventListener("click", () => openUser(b.getAttribute("data-uid"))));
+}
+
+function renderDashboard() {
+  const now = new Date();
+  const dayMs = 24 * 60 * 60 * 1000;
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const yStart = todayStart - dayMs;
+  const weekStart = todayStart - 6 * dayMs;
+  let t = 0, y = 0, w = 0;
+  USERS.forEach(u => {
+    if (u.createdAt >= todayStart) t++;
+    else if (u.createdAt >= yStart) y++;
+    if (u.createdAt >= weekStart) w++;
+  });
+  $("stTotal").textContent = USERS.length;
+  $("stToday").textContent = t;
+  $("stYday").textContent = y;
+  $("stWeek").textContent = w;
+  // by city
+  const byCity = {};
+  USERS.forEach(u => {
+    const c = (u.city || "").trim() || "Unknown";
+    if (!byCity[c]) byCity[c] = { count: 0, flag: "" };
+    byCity[c].count++;
+    if (!byCity[c].flag && u.countryFlag) byCity[c].flag = u.countryFlag;
+  });
+  const cities = Object.keys(byCity).sort((a, b) => byCity[b].count - byCity[a].count || a.localeCompare(b));
+  $("cityList").innerHTML = cities.length
+    ? cities.map(c => '<div class="cityrow"><span class="cityname">' + esc((byCity[c].flag ? byCity[c].flag + " " : "") + c) + '</span><span class="countpill">' + byCity[c].count + '</span></div>').join("")
+    : '<p class="empty">No users yet.</p>';
+  // newest 5
+  const newest = USERS.slice(0, 5);
+  $("newList").innerHTML = newest.length
+    ? newest.map(u => userRowHtml(u, (u.city || "—") + " • Joined " + fmtDate(u.createdAt))).join("")
+    : '<p class="empty">No users yet.</p>';
+  bindUserRows($("newList"));
+}
+
+function renderUsers() {
+  const q = ($("userSearch").value || "").trim().toLowerCase();
+  const list = q ? USERS.filter(u =>
+    (u.accountId || "").toLowerCase().indexOf(q) >= 0 ||
+    (u.name || "").toLowerCase().indexOf(q) >= 0 ||
+    (u.email || "").toLowerCase().indexOf(q) >= 0 ||
+    (u.mobile || "").toLowerCase().indexOf(q) >= 0) : USERS;
+  $("usersCount").textContent = q
+    ? list.length + " of " + USERS.length + " accounts"
+    : USERS.length + (USERS.length === 1 ? " registered account" : " registered accounts");
+  $("userList").innerHTML = list.length
+    ? list.map(u => userRowHtml(u, (u.email || "—") + " • " + (u.city || "—") + " • " + fmtDate(u.createdAt))).join("")
+    : '<div class="card"><p class="empty">' + (q ? "No user matches your search." : "No users yet.") + '</p></div>';
+  bindUserRows($("userList"));
+}
+$("userSearch").addEventListener("input", renderUsers);
+
+/* ---------- user detail ---------- */
+function backupSummary(u) {
+  if (!u.hasData) return "No cloud backup saved yet. This user has not backed up any data from the app.";
+  try {
+    const d = JSON.parse(u.dataStr);
+    const n = k => (d && Array.isArray(d[k])) ? d[k].length : 0;
+    return "Backup saved: " + n("history") + " history entries, " + n("bills") + " bills, " + n("customers") + " customers.";
+  } catch (e) {
+    return "A cloud backup is saved for this account (details could not be read).";
+  }
+}
+function openUser(uid) {
+  const u = USERS.find(x => x.uid === uid);
+  if (!u) return;
+  detailUid = uid;
+  renderDetail(u);
+  navTo("detail");
+}
+function renderDetail(u) {
+  $("dAvatar").textContent = initial(u.name, u.email);
+  $("dName").textContent = u.name || "No name";
+  const pill = $("dPill");
+  pill.textContent = u.suspended ? "Suspended" : "Active";
+  pill.className = "pill " + (u.suspended ? "off" : "on");
+  $("dChip").textContent = "Account ID: " + (u.accountId || "—");
+  const rows = [
+    ["Name", u.name || "—"],
+    ["Account ID", u.accountId || "—"],
+    ["Email", u.email || "—"],
+    ["Mobile", u.mobile || "—"],
+    ["City", u.city || "—"],
+    ["Country", (u.countryFlag ? u.countryFlag + " " : "") + (u.country || "—")],
+    ["Sign-Up Way", u.provider === "google" ? "Google" : (u.provider === "form" ? "Email + Password" : (u.provider || "—"))],
+    ["Joined", fmtDateTime(u.createdAt)],
+    ["Status", u.suspended ? "Suspended" : "Active"]
+  ];
+  $("detailRows").innerHTML = rows.map(r => '<div class="kv"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>').join("");
+  $("detailBackup").textContent = backupSummary(u);
+  const sb = $("suspBtn");
+  if (u.suspended) { sb.textContent = "Unsuspend Account"; sb.className = "btn-gold-soft"; }
+  else { sb.textContent = "Suspend Account"; sb.className = "btn-danger"; }
+  sb.disabled = false;
+  $("delConfirm").classList.add("hidden");
+  setStatus($("detailStatus"), "", "");
+  setStatus($("delStatus"), "", "");
+}
+$("detailBack").addEventListener("click", () => { detailUid = null; navTo("users"); });
+
+$("suspBtn").addEventListener("click", async () => {
+  const u = USERS.find(x => x.uid === detailUid);
+  if (!u) return;
+  const btn = $("suspBtn");
+  const target = !u.suspended;
+  btn.disabled = true;
+  setStatus($("detailStatus"), target ? "Suspending…" : "Unsuspending…", "dim");
+  try {
+    const token = await currentUser.getIdToken(true);
+    const url = FS_BASE + "/users/" + encodeURIComponent(u.uid) + "?updateMask.fieldPaths=suspended";
+    const r = await fetch(url, {
+      method: "PATCH",
+      headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
+      body: JSON.stringify({ fields: { suspended: { booleanValue: target } } })
+    });
+    if (!r.ok) throw new Error("http " + r.status);
+    u.suspended = target;
+    renderDetail(u);
+    renderUsers();
+    renderDashboard();
+    setStatus($("detailStatus"), target ? "Account suspended. The app is now blocked for this user." : "Account unsuspended. This user can use the app again.", "ok");
+  } catch (e) {
+    btn.disabled = false;
+    setStatus($("detailStatus"), "Could not update this account. Check your internet and try again.", "err");
+  }
+});
+
+$("delBtn").addEventListener("click", () => {
+  const u = USERS.find(x => x.uid === detailUid);
+  if (!u) return;
+  $("delConfirmTxt").textContent = "This will permanently delete the account of " + (u.name || "this user") +
+    " (Account ID: " + (u.accountId || "—") + ", " + (u.email || "—") + "). Their saved profile and cloud backup will be removed. This cannot be undone.";
+  $("delConfirm").classList.remove("hidden");
+  $("delConfirm").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+$("delNo").addEventListener("click", () => { $("delConfirm").classList.add("hidden"); setStatus($("delStatus"), "", ""); });
+$("delYes").addEventListener("click", async () => {
+  const u = USERS.find(x => x.uid === detailUid);
+  if (!u) return;
+  const btn = $("delYes");
+  btn.disabled = true;
+  setStatus($("delStatus"), "Deleting…", "dim");
+  try {
+    const token = await currentUser.getIdToken(true);
+    const r = await fetch(FS_BASE + "/users/" + encodeURIComponent(u.uid), {
+      method: "DELETE",
+      headers: { "Authorization": "Bearer " + token }
+    });
+    if (!r.ok) throw new Error("http " + r.status);
+    if (u.accountId) {
+      try {
+        await fetch(FS_BASE + "/usersByCode/" + encodeURIComponent(u.accountId), {
+          method: "DELETE",
+          headers: { "Authorization": "Bearer " + token }
+        });
+      } catch (e) {}
+    }
+    USERS = USERS.filter(x => x.uid !== u.uid);
+    detailUid = null;
+    btn.disabled = false;
+    renderUsers();
+    renderDashboard();
+    navTo("users");
+    setStatus($("usersStatus"), "Account deleted permanently.", "ok");
+  } catch (e) {
+    btn.disabled = false;
+    setStatus($("delStatus"), "Delete failed. Check your internet and try again.", "err");
+  }
 });
 </script>
 </body>
