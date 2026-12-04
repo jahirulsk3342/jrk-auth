@@ -167,7 +167,7 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeAuth, indexedDBLocalPersistence, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = { apiKey: "AIzaSyBwgBI0vunSSxYAjrYjdbPAUa2F_DBwEfo", authDomain: "jrk-mobile-ic-checker.firebaseapp.com", projectId: "jrk-mobile-ic-checker" };
 const ADMIN_EMAIL = "jahiruljrkkhan@gmail.com";
@@ -176,7 +176,7 @@ const COLL_URL = "https://firestore.googleapis.com/v1/projects/jrk-mobile-ic-che
 const FIELDS = ["maintenance", "announcement", "aiScan", "photoScan", "billSection", "whatsapp", "updateNotice", "cfgV"];
 
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const auth = initializeAuth(app, { persistence: indexedDBLocalPersistence });
 const $ = id => document.getElementById(id);
 let currentUser = null;
 let currentCfgV = 0;
@@ -186,15 +186,29 @@ function show(view) {
 }
 function setStatus(el, msg, cls) { el.textContent = msg || ""; el.className = "status" + (cls ? " " + cls : ""); }
 
-$("googleBtn").addEventListener("click", () => {
-  setStatus($("loginStatus"), "", "");
-  signInWithRedirect(auth, new GoogleAuthProvider()).catch(e => {
-    setStatus($("loginStatus"), "Sign-in could not start. Please try again.", "err");
-  });
+$("googleBtn").addEventListener("click", async () => {
+  setStatus($("loginStatus"), "Opening Google sign-in...", "");
+  try {
+    await signInWithPopup(auth, new GoogleAuthProvider());
+    // onAuthStateChanged takes over from here.
+  } catch (e) {
+    const code = (e && e.code) || "";
+    if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment" || code === "auth/cancelled-popup-request") {
+      setStatus($("loginStatus"), "Opening Google sign-in...", "");
+      try { await signInWithRedirect(auth, new GoogleAuthProvider()); }
+      catch (e2) { setStatus($("loginStatus"), "Sign-in could not start. Please try again.", "err"); }
+    } else if (code === "auth/popup-closed-by-user") {
+      setStatus($("loginStatus"), "Sign-in window was closed. Please try again.", "err");
+    } else {
+      setStatus($("loginStatus"), "Sign-in failed. Please try again.", "err");
+    }
+  }
 });
 $("signOutBtn").addEventListener("click", () => { signOut(auth); });
 
-getRedirectResult(auth).catch(() => {});
+getRedirectResult(auth).catch(e => {
+  if (e) setStatus($("loginStatus"), "Sign-in did not complete. Please try again.", "err");
+});
 
 onAuthStateChanged(auth, async user => {
   if (!user) { currentUser = null; show("loginView"); return; }

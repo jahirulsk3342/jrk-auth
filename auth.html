@@ -233,12 +233,12 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeAuth, indexedDBLocalPersistence, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = { apiKey: "AIzaSyBwgBI0vunSSxYAjrYjdbPAUa2F_DBwEfo", authDomain: "jrk-mobile-ic-checker.firebaseapp.com", projectId: "jrk-mobile-ic-checker" };
 
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const auth = initializeAuth(app, { persistence: indexedDBLocalPersistence });
 
 const params = new URLSearchParams(window.location.search);
 const mode = params.get("mode");
@@ -368,8 +368,18 @@ document.getElementById("email-form").addEventListener("submit", async function 
 
 // ---- Google flow ------------------------------------------------------------
 async function startGoogleRedirect() {
-  sessionStorage.setItem("auGoogleStarted", "1");
   showLoading("Opening Google sign-in…");
+  // Popup first: the full-page redirect result is silently dropped by some
+  // browsers (third-party storage partitioning on the auth handler iframe).
+  try {
+    const res = await signInWithPopup(auth, new GoogleAuthProvider());
+    if (res && res.user) { handback(res.user); return; }
+  } catch (e) {
+    const code = (e && e.code) || "";
+    if (code === "auth/popup-closed-by-user") { genericError(); return; }
+    // Popup blocked / unsupported: fall through to the redirect route.
+  }
+  sessionStorage.setItem("auGoogleStarted", "1");
   try {
     await signInWithRedirect(auth, new GoogleAuthProvider());
   } catch (e) {
