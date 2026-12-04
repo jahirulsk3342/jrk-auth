@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Admin Panel — JRK Mobile iC Checker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FDF7E7; --gold:#E3A81C; --gold2:#F2C230; --golddeep:#9C6E06;
+    --brown:#38200E; --brown2:#5C3A1E; --muted:#8A6A48; --line:#EED9A0;
+    --card:#FFFFFF; --danger:#B3261E;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;font-family:"Manrope",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--brown);
+    background:
+      radial-gradient(900px 520px at 50% -8%, #FFF0B8 0%, rgba(255,240,184,0) 60%),
+      radial-gradient(700px 500px at 110% 110%, #FFEFC2 0%, rgba(255,239,194,0) 55%),
+      var(--cream);
+    min-height:100dvh;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:22px 16px 40px}
+  .brand{display:flex;align-items:center;gap:12px;justify-content:center;text-align:left}
+  .mark{width:46px;height:46px;border-radius:13px;flex:0 0 46px;display:grid;place-items:center;color:#4A2C14;
+    background:linear-gradient(145deg,#FFF0B3,#FFD54F 45%,#E3A81C 90%);border:1.5px solid #C78F0A;
+    box-shadow:0 8px 18px rgba(199,143,10,.28), inset 0 1px 0 #FFFBEA}
+  .brand h1{font-family:"Archivo Black",sans-serif;font-size:19px;margin:0;letter-spacing:.01em}
+  .brand p{margin:2px 0 0;font-size:11px;font-weight:800;letter-spacing:.22em;color:var(--golddeep)}
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 16px;margin-top:16px;
+    box-shadow:0 18px 40px rgba(156,110,6,.14), 0 4px 14px rgba(156,110,6,.08);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#FFD54F,#E3A81C,#FFF0B3,#E3A81C,#FFD54F)}
+  .card h2{font-family:"Archivo Black",sans-serif;font-size:15px;margin:2px 0 6px;letter-spacing:.02em}
+  .sub{font-size:13.5px;color:var(--brown2);line-height:1.55;font-weight:600;margin:0}
+  .google{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1.5px solid var(--line);
+    border-radius:14px;padding:14px;font-size:16px;font-weight:800;color:var(--brown);cursor:pointer;font-family:inherit}
+  .google:active{transform:scale(.985)}
+  /* switches */
+  .row{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1.5px dashed #F0DFA6}
+  .row:first-of-type{border-top:none}
+  .row .lab{flex:1}
+  .row .lab b{display:block;font-size:15.5px;font-weight:800}
+  .row .lab span{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:1px;line-height:1.45}
+  .sw{position:relative;flex:0 0 auto;width:56px;height:32px;display:inline-block}
+  .sw input{opacity:0;width:0;height:0;position:absolute}
+  .sw .tr{position:absolute;inset:0;border-radius:99px;background:#EFE3BC;border:1.5px solid var(--line);transition:background .2s;cursor:pointer}
+  .sw .tr::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;
+    box-shadow:0 2px 6px rgba(56,32,14,.25);transition:transform .2s}
+  .sw input:checked + .tr{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:#B97E04}
+  .sw input:checked + .tr::after{transform:translateX(24px)}
+  .sw.big{width:76px;height:44px}
+  .sw.big .tr::after{width:36px;height:36px;top:3px;left:3px}
+  .sw.big input:checked + .tr::after{transform:translateX(32px)}
+  .warn{display:flex;gap:9px;align-items:flex-start;background:#FDECEA;border:1.5px solid #F3C1BC;color:var(--danger);
+    border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:700;line-height:1.5;margin-top:12px}
+  .mnt-state{font-family:"Archivo Black",sans-serif;font-size:14px;letter-spacing:.06em}
+  .mnt-state.on{color:var(--danger)} .mnt-state.off{color:#0E7A3A}
+  label.f{display:block;font-size:13px;font-weight:800;color:var(--brown2);margin:14px 0 6px;letter-spacing:.02em}
+  label.f:first-of-type{margin-top:4px}
+  input[type="text"],textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:15.5px;
+    font-family:inherit;font-weight:600;color:var(--brown);background:#FFFDF4;min-height:48px}
+  textarea{min-height:74px;resize:vertical}
+  .save{width:100%;margin-top:18px;border:1.5px solid #B97E04;color:var(--brown);border-radius:14px;padding:15px;
+    font-family:"Archivo Black",sans-serif;font-size:16px;letter-spacing:.02em;cursor:pointer;
+    background:linear-gradient(180deg,#FFE57A,#F2C230 55%,#E3A81C);box-shadow:0 12px 24px rgba(199,143,10,.30), inset 0 1.5px 0 #FFFBEA}
+  .save:active{transform:scale(.985)} .save[disabled]{opacity:.6;cursor:wait}
+  .ghost{width:100%;margin-top:10px;background:none;border:1.5px solid var(--line);color:var(--brown2);border-radius:14px;
+    padding:12px;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit}
+  .status{min-height:22px;text-align:center;font-size:14px;font-weight:700;margin:12px 0 0;line-height:1.5}
+  .status.ok{color:#0E7A3A} .status.err{color:var(--danger)} .status.dim{color:var(--muted)}
+  .who{text-align:center;font-size:13px;color:var(--muted);font-weight:700;margin-top:14px}
+  .hidden{display:none !important}
+  .private{text-align:center;padding:10px 0 4px}
+  .private h2{color:var(--danger)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">
+      <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+        <rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/>
+        <path d="M9 6V3M15 6V3M9 21v-3M15 21v-3M6 9H3M6 15H3M21 9h-3M21 15h-3"/>
+      </svg>
+    </div>
+    <div>
+      <h1>JRK Mobile iC Checker</h1>
+      <p>ADMIN PANEL</p>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <section id="loginView" class="card">
+    <h2>Owner Login</h2>
+    <p class="sub">This panel controls the live app for every user. Sign in with the owner Google account to continue.</p>
+    <div style="height:14px"></div>
+    <button class="google" id="googleBtn" type="button">
+      <svg width="22" height="22" viewBox="0 0 49 49" aria-hidden="true"><path fill="#4285F4" d="M48 24.552c0-1.554-.146-3.053-.424-4.484H24.5v8.487h13.213a11.31 11.31 0 0 1-4.87 7.455v6.19h7.887C45.39 37.91 48 31.635 48 24.552z"/><path fill="#34A853" d="M24.5 49c6.515 0 11.992-2.155 16.348-5.845l-7.887-6.19c-2.19 1.465-4.99 2.328-8.46 2.328-6.505 0-12.013-4.39-13.982-10.315H2.36v6.402A24.247 24.247 0 0 0 24.5 49z"/><path fill="#FBBC05" d="M10.518 28.978A14.4 14.4 0 0 1 9.742 24.5c0-1.542.276-3.03.776-4.478V14.62H2.36a24.247 24.247 0 0 0 0 19.76l8.158-5.402z"/><path fill="#EA4335" d="M24.5 9.707c3.54 0 6.714 1.217 9.21 3.6l6.908-6.908C36.482 2.437 31.015 0 24.5 0 14.895 0 6.57 5.513 2.36 13.62l8.158 6.402C12.487 14.097 17.995 9.707 24.5 9.707z"/></svg>
+      <span>Sign in with Google</span>
+    </button>
+    <p class="status err" id="loginStatus"></p>
+  </section>
+
+  <!-- PRIVATE -->
+  <section id="privateView" class="card private hidden">
+    <h2>Private Panel</h2>
+    <p class="sub">This panel is private.</p>
+  </section>
+
+  <!-- PANEL -->
+  <section id="panelView" class="hidden">
+    <!-- MAINTENANCE: always at the very top -->
+    <div class="card">
+      <div class="row" style="border-top:none;padding-top:2px">
+        <div class="lab">
+          <b style="font-size:18px">Maintenance Mode</b>
+          <span class="mnt-state off" id="mntState">OFF — app is open for everyone</span>
+        </div>
+        <label class="sw big"><input type="checkbox" id="swMaintenance"><span class="tr"></span></label>
+      </div>
+      <div class="warn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 19px;margin-top:1px"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+        <span>When ON, the app will not open for anyone. Every user will see the maintenance screen until you turn it OFF.</span>
+      </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="card">
+      <h2>Messages for Users</h2>
+      <label class="f" for="inAnnouncement">Announcement (shows at the top of the Home screen)</label>
+      <textarea id="inAnnouncement" placeholder="Example: New IC codes added today."></textarea>
+      <label class="f" for="inUpdateNotice">Update Notice (shows in the app Settings)</label>
+      <textarea id="inUpdateNotice" placeholder="Example: A new version is coming this week."></textarea>
+    </div>
+
+    <!-- FEATURE SWITCHES -->
+    <div class="card">
+      <h2>App Features</h2>
+      <div class="row">
+        <div class="lab"><b>AI Scan</b><span>Online AI reading during photo scan</span></div>
+        <label class="sw"><input type="checkbox" id="swAiScan"><span class="tr"></span></label>
+      </div>
+      <div class="row">
+        <div class="lab"><b>Photo Scan</b><span>Take Photo — Scan Photo entry on the Scan screen</span></div>
+        <label class="sw"><input type="checkbox" id="swPhotoScan"><span class="tr"></span></label>
+      </div>
+      <div class="row">
+        <div class="lab"><b>Bill Section</b><span>Show or hide the Bill tab in the app</span></div>
+        <label class="sw"><input type="checkbox" id="swBillSection"><span class="tr"></span></label>
+      </div>
+      <div class="row">
+        <div class="lab"><b>WhatsApp Button</b><span>Show or hide the WhatsApp share buttons in the app</span></div>
+        <label class="sw"><input type="checkbox" id="swWhatsapp"><span class="tr"></span></label>
+      </div>
+    </div>
+
+    <button class="save" id="saveBtn" type="button">Save Settings</button>
+    <p class="status" id="saveStatus"></p>
+    <p class="who" id="whoLine"></p>
+    <button class="ghost" id="signOutBtn" type="button">Sign Out</button>
+  </section>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = { apiKey: "AIzaSyBwgBI0vunSSxYAjrYjdbPAUa2F_DBwEfo", authDomain: "jrk-mobile-ic-checker.firebaseapp.com", projectId: "jrk-mobile-ic-checker" };
+const ADMIN_EMAIL = "jahiruljrkkhan@gmail.com";
+const DOC_URL = "https://firestore.googleapis.com/v1/projects/jrk-mobile-ic-checker/databases/(default)/documents/config/app";
+const COLL_URL = "https://firestore.googleapis.com/v1/projects/jrk-mobile-ic-checker/databases/(default)/documents/config?documentId=app";
+const FIELDS = ["maintenance", "announcement", "aiScan", "photoScan", "billSection", "whatsapp", "updateNotice", "cfgV"];
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const $ = id => document.getElementById(id);
+let currentUser = null;
+let currentCfgV = 0;
+
+function show(view) {
+  ["loginView", "privateView", "panelView"].forEach(v => $(v).classList.toggle("hidden", v !== view));
+}
+function setStatus(el, msg, cls) { el.textContent = msg || ""; el.className = "status" + (cls ? " " + cls : ""); }
+
+$("googleBtn").addEventListener("click", () => {
+  setStatus($("loginStatus"), "", "");
+  signInWithRedirect(auth, new GoogleAuthProvider()).catch(e => {
+    setStatus($("loginStatus"), "Sign-in could not start. Please try again.", "err");
+  });
+});
+$("signOutBtn").addEventListener("click", () => { signOut(auth); });
+
+getRedirectResult(auth).catch(() => {});
+
+onAuthStateChanged(auth, async user => {
+  if (!user) { currentUser = null; show("loginView"); return; }
+  if ((user.email || "") !== ADMIN_EMAIL) {
+    show("privateView");
+    try { await signOut(auth); } catch (e) {}
+    return;
+  }
+  currentUser = user;
+  $("whoLine").textContent = "Signed in as " + user.email;
+  show("panelView");
+  loadConfig();
+});
+
+function parseDoc(doc) {
+  const c = { maintenance: false, announcement: "", aiScan: true, photoScan: true, billSection: true, whatsapp: true, updateNotice: "", cfgV: 0 };
+  const f = (doc && doc.fields) || {};
+  const bv = k => (f[k] && typeof f[k].booleanValue === "boolean") ? f[k].booleanValue : null;
+  const sv = k => (f[k] && typeof f[k].stringValue === "string") ? f[k].stringValue : null;
+  let v;
+  if ((v = bv("maintenance")) !== null) c.maintenance = v;
+  if ((v = sv("announcement")) !== null) c.announcement = v;
+  if ((v = bv("aiScan")) !== null) c.aiScan = v;
+  if ((v = bv("photoScan")) !== null) c.photoScan = v;
+  if ((v = bv("billSection")) !== null) c.billSection = v;
+  if ((v = bv("whatsapp")) !== null) c.whatsapp = v;
+  if ((v = sv("updateNotice")) !== null) c.updateNotice = v;
+  if (f.cfgV && f.cfgV.integerValue != null) c.cfgV = parseInt(f.cfgV.integerValue, 10) || 0;
+  return c;
+}
+
+function fillForm(c) {
+  currentCfgV = c.cfgV || 0;
+  $("swMaintenance").checked = !!c.maintenance;
+  $("inAnnouncement").value = c.announcement || "";
+  $("inUpdateNotice").value = c.updateNotice || "";
+  $("swAiScan").checked = c.aiScan !== false;
+  $("swPhotoScan").checked = c.photoScan !== false;
+  $("swBillSection").checked = c.billSection !== false;
+  $("swWhatsapp").checked = c.whatsapp !== false;
+  paintMntState();
+}
+
+function paintMntState() {
+  const on = $("swMaintenance").checked;
+  const el = $("mntState");
+  el.textContent = on ? "ON — app is closed for everyone" : "OFF — app is open for everyone";
+  el.className = "mnt-state " + (on ? "on" : "off");
+}
+$("swMaintenance").addEventListener("change", paintMntState);
+
+async function loadConfig() {
+  setStatus($("saveStatus"), "Loading current settings…", "dim");
+  try {
+    const token = await currentUser.getIdToken();
+    const r = await fetch(DOC_URL, { headers: { "Authorization": "Bearer " + token } });
+    if (r.status === 404) {
+      fillForm(parseDoc(null));
+      setStatus($("saveStatus"), "No settings saved yet — showing defaults. Tap Save Settings to create them.", "dim");
+      return;
+    }
+    if (!r.ok) throw new Error("http " + r.status);
+    fillForm(parseDoc(await r.json()));
+    setStatus($("saveStatus"), "Current settings loaded.", "dim");
+  } catch (e) {
+    setStatus($("saveStatus"), "Could not load the current settings. Check your internet and reload this page.", "err");
+  }
+}
+
+$("saveBtn").addEventListener("click", async () => {
+  const btn = $("saveBtn");
+  btn.disabled = true;
+  setStatus($("saveStatus"), "Saving…", "dim");
+  const newV = (currentCfgV || 0) + 1;
+  const body = { fields: {
+    maintenance: { booleanValue: $("swMaintenance").checked },
+    announcement: { stringValue: $("inAnnouncement").value },
+    aiScan: { booleanValue: $("swAiScan").checked },
+    photoScan: { booleanValue: $("swPhotoScan").checked },
+    billSection: { booleanValue: $("swBillSection").checked },
+    whatsapp: { booleanValue: $("swWhatsapp").checked },
+    updateNotice: { stringValue: $("inUpdateNotice").value },
+    cfgV: { integerValue: String(newV) }
+  }};
+  try {
+    const token = await currentUser.getIdToken(true);
+    const mask = FIELDS.map(f => "updateMask.fieldPaths=" + encodeURIComponent(f)).join("&");
+    let r = await fetch(DOC_URL + "?" + mask, {
+      method: "PATCH",
+      headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    if (r.status === 404) {
+      // Document does not exist yet — create it.
+      r = await fetch(COLL_URL, {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+    }
+    if (!r.ok) throw new Error("http " + r.status);
+    currentCfgV = newV;
+    setStatus($("saveStatus"), "Saved. Every app will pick this up the next time it opens.", "ok");
+  } catch (e) {
+    setStatus($("saveStatus"), "Save failed. Check your internet and try again.", "err");
+  }
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>
