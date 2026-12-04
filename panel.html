@@ -196,18 +196,18 @@ $("googleBtn").addEventListener("click", async () => {
     if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment" || code === "auth/cancelled-popup-request") {
       setStatus($("loginStatus"), "Opening Google sign-in...", "");
       try { await signInWithRedirect(auth, new GoogleAuthProvider()); }
-      catch (e2) { setStatus($("loginStatus"), "Sign-in could not start. Please try again.", "err"); }
+      catch (e2) { setStatus($("loginStatus"), "Sign-in could not start (" + ((e2 && e2.code) || "error") + "). Please try again.", "err"); }
     } else if (code === "auth/popup-closed-by-user") {
       setStatus($("loginStatus"), "Sign-in window was closed. Please try again.", "err");
     } else {
-      setStatus($("loginStatus"), "Sign-in failed. Please try again.", "err");
+      setStatus($("loginStatus"), "Sign-in failed (" + (code || "error") + "). Please try again.", "err");
     }
   }
 });
 $("signOutBtn").addEventListener("click", () => { signOut(auth); });
 
 getRedirectResult(auth).catch(e => {
-  if (e) setStatus($("loginStatus"), "Sign-in did not complete. Please try again.", "err");
+  if (e) setStatus($("loginStatus"), "Sign-in did not complete (" + ((e && e.code) || "error") + "). Please try again.", "err");
 });
 
 onAuthStateChanged(auth, async user => {
