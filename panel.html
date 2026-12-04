@@ -100,8 +100,9 @@
   .search svg{flex:0 0 19px;color:var(--muted)}
   .search input{flex:1;border:none;outline:none;background:none;font-family:inherit;font-size:15.5px;font-weight:600;
     color:var(--brown);min-height:50px}
-  .userrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);
-    border-radius:16px;padding:13px 14px;margin-top:11px;cursor:pointer;box-shadow:0 8px 20px rgba(156,110,6,.08)}
+  .userrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(180deg,#FFFFFF,#FFFDF4);border:1.5px solid #E8CF8F;
+    border-radius:18px;padding:14px 15px 14px 18px;margin-top:11px;cursor:pointer;box-shadow:0 10px 22px rgba(156,110,6,.10);position:relative;overflow:hidden}
+  .userrow::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#F6D365,#D9A92C 60%,#B8860B)}
   .userrow:active{transform:scale(.99)}
   .avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:grid;place-items:center;
     font-family:"Archivo Black",sans-serif;font-size:18px;color:#4A2C14;
@@ -109,10 +110,13 @@
   .avatar.lg{width:60px;height:60px;flex-basis:60px;font-size:24px}
   .uinfo{flex:1;min-width:0}
   .uname{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .uname b{font-size:15.5px;font-weight:800}
-  .umeta{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.45}
+  .uname b{font-size:15.5px;font-weight:800;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .umeta{display:flex;font-size:11px;color:var(--muted);font-weight:600;margin-top:3px;letter-spacing:.01em}
+  .um1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .um2{flex:0 0 auto;white-space:nowrap}
   .idchip{background:#FFF6D6;border:1.5px solid var(--line);border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:800;color:var(--brown2)}
-  .pill{border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:800;letter-spacing:.02em;flex:0 0 auto}
+  .pill{border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:800;letter-spacing:.02em;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px}
+  .pill::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
   .pill.on{background:#E5F4EA;color:var(--green);border:1.5px solid #BFE3CC}
   .pill.off{background:#FDECEA;color:var(--danger);border:1.5px solid #F3C1BC}
   .kv{display:flex;gap:10px;padding:10px 0;border-top:1.5px dashed #F0DFA6;font-size:14.5px}
@@ -607,13 +611,13 @@ async function loadUsers() {
 $("dashRefresh").addEventListener("click", loadUsers);
 $("usersRefresh").addEventListener("click", loadUsers);
 
-function userRowHtml(u, metaLine) {
+function userRowHtml(u, metaMain, metaTail) {
   return '<button class="userrow" type="button" data-uid="' + esc(u.uid) + '">'
     + '<span class="avatar">' + esc(initial(u.name, u.email)) + '</span>'
     + '<span class="uinfo"><span class="uname"><b>' + esc(u.name || "No name") + '</b>'
     + (u.accountId ? '<span class="idchip">' + esc(u.accountId) + '</span>' : '')
-    + '</span><span class="umeta">' + esc(metaLine) + '</span></span>'
-    + '<span class="pill ' + (u.suspended ? "off" : "on") + '">' + (u.suspended ? "Suspended" : "Active") + '</span>'
+    + '<span class="pill ' + (u.suspended ? "off" : "on") + '" style="margin-left:auto">' + (u.suspended ? "Suspended" : "Active") + '</span>'
+    + '</span><span class="umeta"><span class="um1">' + esc(metaMain) + '</span><span class="um2">' + esc(metaTail) + '</span></span></span>'
     + '</button>';
 }
 function bindUserRows(root) {
@@ -651,7 +655,7 @@ function renderDashboard() {
   // newest 5
   const newest = USERS.slice(0, 5);
   $("newList").innerHTML = newest.length
-    ? newest.map(u => userRowHtml(u, (u.city || "—") + " • Joined " + fmtDate(u.createdAt))).join("")
+    ? newest.map(u => userRowHtml(u, (u.city || "—"), "\u00A0• Joined " + fmtDate(u.createdAt))).join("")
     : '<p class="empty">No users yet.</p>';
   bindUserRows($("newList"));
 }
@@ -667,7 +671,7 @@ function renderUsers() {
     ? list.length + " of " + USERS.length + " accounts"
     : USERS.length + (USERS.length === 1 ? " registered account" : " registered accounts");
   $("userList").innerHTML = list.length
-    ? list.map(u => userRowHtml(u, (u.email || "—") + " • " + (u.city || "—") + " • " + fmtDate(u.createdAt))).join("")
+    ? list.map(u => userRowHtml(u, (u.email || "—"), "\u00A0• " + (u.city || "—") + " • " + fmtDate(u.createdAt))).join("")
     : '<div class="card"><p class="empty">' + (q ? "No user matches your search." : "No users yet.") + '</p></div>';
   bindUserRows($("userList"));
 }
