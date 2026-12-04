@@ -265,6 +265,8 @@
         <div class="stat"><span class="stat-num" id="stYday">–</span><span class="stat-lab">New Yesterday</span></div>
         <div class="stat"><span class="stat-num" id="stWeek">–</span><span class="stat-lab">Last 7 Days</span></div>
         <div class="stat"><span class="stat-num" id="stCodes">–</span><span class="stat-lab">IC Codes · Real Count (Only You)</span></div>
+        <div class="stat"><span class="stat-num" id="stCodesV">–</span><span class="stat-lab">Verified · Real (Only You)</span></div>
+        <div class="stat"><span class="stat-num" id="stCodesA">–</span><span class="stat-lab">Andaza · Real (Only You)</span></div>
       </div>
       <p class="status left" id="dashStatus"></p>
       <div class="card">
@@ -656,7 +658,14 @@ function renderDashboard() {
   // real IC code count (owner only) — counted live from the public master list
   fetch("https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/codes.txt", { cache: "no-store" })
     .then(r => r.text())
-    .then(txt => { const n = txt.split(/\r?\n/).filter(l => l.trim().length > 0).length; $("stCodes").textContent = n.toLocaleString("en-IN"); })
+    .then(txt => {
+      const lines = txt.split(/\r?\n/).filter(l => l.trim().length > 0);
+      let nv = 0, na = 0;
+      lines.forEach(l => { const s = (l.split("|").pop() || "").trim(); if (s === "Verified") nv++; else if (s === "ANDAZA") na++; });
+      $("stCodes").textContent = lines.length.toLocaleString("en-IN");
+      $("stCodesV").textContent = nv.toLocaleString("en-IN");
+      $("stCodesA").textContent = na.toLocaleString("en-IN");
+    })
     .catch(() => { $("stCodes").textContent = "–"; });
   // by city
   const byCity = {};
