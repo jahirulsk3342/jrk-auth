@@ -92,8 +92,42 @@
   .cityrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1.5px dashed #F0DFA6}
   .cityrow:first-of-type{border-top:none}
   .cityname{flex:1;font-size:15px;font-weight:800}
-  .countpill{background:#FFF3C4;border:1.5px solid var(--line);color:var(--brown);border-radius:99px;
-    font-size:13px;font-weight:800;padding:3px 11px}
+  .countpill{background:linear-gradient(180deg,#FFE57A,#F2C230);border:1.5px solid #B97E04;color:var(--brown);border-radius:99px;
+    font-size:13px;font-weight:800;padding:4px 13px;box-shadow:inset 0 1px 0 #FFFBEA}
+  /* ---------- dashboard design 3 (gold band) ---------- */
+  .goldband{margin-top:16px;border-radius:22px;padding:18px 16px 16px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#FFE57A,#F2C230 55%,#E3A81C);border:1.5px solid #B97E04;
+    box-shadow:0 18px 40px rgba(156,110,6,.20), inset 0 1.5px 0 #FFFBEA}
+  .gb-cap{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.13em;color:#7A5200;text-transform:uppercase}
+  .onlytag{background:#FFF6D6;border:1.5px solid #B97E04;color:#7A5200;border-radius:99px;padding:2px 9px;
+    font-size:10.5px;font-weight:800;letter-spacing:.08em}
+  .gb-row{display:flex;margin-top:13px}
+  .gb-cell{flex:1;text-align:center;position:relative;padding:0 4px;min-width:0}
+  .gb-cell + .gb-cell::before{content:"";position:absolute;left:0;top:5px;bottom:5px;width:1.5px;background:rgba(122,82,0,.28)}
+  .gb-num{display:block;font-family:"Archivo Black",sans-serif;font-size:27px;line-height:1.05;color:#3A2A0D;white-space:nowrap}
+  .gb-cell.big .gb-num{font-size:33px}
+  .gb-lab{display:flex;align-items:center;justify-content:center;gap:5px;font-size:10.5px;font-weight:800;
+    letter-spacing:.09em;color:#7A5200;margin-top:4px;text-transform:uppercase}
+  .dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%}
+  .dot.g{background:#0e7a35} .dot.o{background:#E07B00}
+  .mgrid{display:grid;grid-template-columns:1fr 1fr;margin-top:2px}
+  .mtile{padding:12px 10px 10px}
+  .mtile:nth-child(odd){border-right:1.5px dashed #F0DFA6}
+  .mtile:nth-child(1),.mtile:nth-child(2){border-bottom:1.5px dashed #F0DFA6}
+  .mtile .stat-num{font-size:26px}
+  .sec-lab{font-family:"Archivo Black",sans-serif;font-size:14.5px;margin:22px 2px 2px;letter-spacing:.02em}
+  /* dashboard animations: entrance rise + gold band shine sweep */
+  @keyframes dashUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  #view-dashboard .page-head{animation:dashUp .5s ease both}
+  #view-dashboard .goldband{animation:dashUp .55s .04s ease both}
+  #view-dashboard .card{animation:dashUp .55s .1s ease both}
+  #view-dashboard .sec-lab{animation:dashUp .55s .16s ease both}
+  #view-dashboard #newList .userrow{animation:dashUp .5s ease both}
+  #view-dashboard .ghost{animation:dashUp .55s .2s ease both}
+  .goldband::after{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+    transform:translateX(-140%) skewX(-12deg);animation:gbShine 3.6s ease-in-out infinite}
+  @keyframes gbShine{0%{transform:translateX(-140%) skewX(-12deg)}45%,100%{transform:translateX(260%) skewX(-12deg)}}
   /* ---------- users ---------- */
   .search{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--line);border-radius:14px;
     padding:0 13px;margin-top:14px;box-shadow:0 8px 20px rgba(156,110,6,.08)}
@@ -259,24 +293,30 @@
     <!-- DASHBOARD -->
     <section id="view-dashboard" class="view">
       <div class="page-head"><h2>Dashboard</h2><p>Your app members at a glance</p></div>
-      <div class="stats">
-        <div class="stat"><span class="stat-num" id="stTotal">–</span><span class="stat-lab">Total Users</span></div>
-        <div class="stat"><span class="stat-num" id="stToday">–</span><span class="stat-lab">New Today</span></div>
-        <div class="stat"><span class="stat-num" id="stYday">–</span><span class="stat-lab">New Yesterday</span></div>
-        <div class="stat"><span class="stat-num" id="stWeek">–</span><span class="stat-lab">Last 7 Days</span></div>
-        <div class="stat"><span class="stat-num" id="stCodes">–</span><span class="stat-lab">IC Codes · Real Count (Only You)</span></div>
-        <div class="stat"><span class="stat-num" id="stCodesV">–</span><span class="stat-lab">Verified · Real (Only You)</span></div>
-        <div class="stat"><span class="stat-num" id="stCodesA">–</span><span class="stat-lab">Andaza · Real (Only You)</span></div>
-      </div>
       <p class="status left" id="dashStatus"></p>
+      <div class="goldband">
+        <div class="gb-cap">IC Codes · Real Count <span class="onlytag">Only You</span></div>
+        <div class="gb-row">
+          <div class="gb-cell big"><span class="gb-num" id="stCodes">–</span><span class="gb-lab">IC Codes</span></div>
+          <div class="gb-cell"><span class="gb-num" id="stCodesV">–</span><span class="gb-lab"><span class="dot g"></span>Verified</span></div>
+          <div class="gb-cell"><span class="gb-num" id="stCodesA">–</span><span class="gb-lab"><span class="dot o"></span>Andaza</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Members</h3>
+        <div class="mgrid">
+          <div class="mtile"><span class="stat-num" id="stTotal">–</span><span class="stat-lab">Total Users</span></div>
+          <div class="mtile"><span class="stat-num" id="stToday">–</span><span class="stat-lab">New Today</span></div>
+          <div class="mtile"><span class="stat-num" id="stYday">–</span><span class="stat-lab">New Yesterday</span></div>
+          <div class="mtile"><span class="stat-num" id="stWeek">–</span><span class="stat-lab">Last 7 Days</span></div>
+        </div>
+      </div>
       <div class="card">
         <h3>Users by City</h3>
         <div id="cityList"><p class="empty">No users yet.</p></div>
       </div>
-      <div class="card">
-        <h3>Newest Members</h3>
-        <div id="newList"><p class="empty">No users yet.</p></div>
-      </div>
+      <h3 class="sec-lab">Newest Members</h3>
+      <div id="newList"><p class="empty">No users yet.</p></div>
       <button class="ghost" id="dashRefresh" type="button">Refresh</button>
     </section>
 
@@ -639,6 +679,17 @@ function bindUserRows(root) {
   root.querySelectorAll(".userrow").forEach(b => b.addEventListener("click", () => openUser(b.getAttribute("data-uid"))));
 }
 
+function countUp(el, target) {
+  if (!el) return;
+  const dur = 750, t0 = performance.now();
+  function frame(now) {
+    const p = Math.min(1, (now - t0) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * eased).toLocaleString("en-IN");
+    if (p < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
 function renderDashboard() {
   const now = new Date();
   const dayMs = 24 * 60 * 60 * 1000;
@@ -651,10 +702,10 @@ function renderDashboard() {
     else if (u.createdAt >= yStart) y++;
     if (u.createdAt >= weekStart) w++;
   });
-  $("stTotal").textContent = USERS.length;
-  $("stToday").textContent = t;
-  $("stYday").textContent = y;
-  $("stWeek").textContent = w;
+  countUp($("stTotal"), USERS.length);
+  countUp($("stToday"), t);
+  countUp($("stYday"), y);
+  countUp($("stWeek"), w);
   // real IC code count (owner only) — counted live from the public master list
   fetch("https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/codes.txt", { cache: "no-store" })
     .then(r => r.text())
@@ -662,9 +713,9 @@ function renderDashboard() {
       const lines = txt.split(/\r?\n/).filter(l => l.trim().length > 0);
       let nv = 0, na = 0;
       lines.forEach(l => { const s = (l.split("|").pop() || "").trim(); if (s === "Verified") nv++; else if (s === "ANDAZA") na++; });
-      $("stCodes").textContent = lines.length.toLocaleString("en-IN");
-      $("stCodesV").textContent = nv.toLocaleString("en-IN");
-      $("stCodesA").textContent = na.toLocaleString("en-IN");
+      countUp($("stCodes"), lines.length);
+      countUp($("stCodesV"), nv);
+      countUp($("stCodesA"), na);
     })
     .catch(() => { $("stCodes").textContent = "–"; });
   // by city
@@ -677,7 +728,7 @@ function renderDashboard() {
   });
   const cities = Object.keys(byCity).sort((a, b) => byCity[b].count - byCity[a].count || a.localeCompare(b));
   $("cityList").innerHTML = cities.length
-    ? cities.map(c => '<div class="cityrow"><span class="cityname">' + esc((byCity[c].flag ? byCity[c].flag + " " : "") + c) + '</span><span class="countpill">' + byCity[c].count + '</span></div>').join("")
+    ? cities.map(c => '<div class="cityrow"><span class="cityname">' + esc((byCity[c].flag ? byCity[c].flag + " " : "") + c) + '</span><span class="countpill">' + byCity[c].count + (byCity[c].count === 1 ? " user" : " users") + '</span></div>').join("")
     : '<p class="empty">No users yet.</p>';
   // newest 5
   const newest = USERS.slice(0, 5);
