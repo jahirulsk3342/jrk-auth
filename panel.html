@@ -160,6 +160,7 @@
   .backbtn{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);color:var(--brown);
     border-radius:12px;padding:10px 14px;font-size:14px;font-weight:800;cursor:pointer}
   /* ---------- buttons / forms ---------- */
+  .btn-ghost{border:1.5px solid #B97E04;background:#FFF8E1;color:var(--brown);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;flex:0 0 auto}
   .btn-gold{width:100%;margin-top:18px;border:1.5px solid #B97E04;color:var(--brown);border-radius:14px;padding:15px;
     font-family:"Archivo Black",sans-serif;font-size:16px;letter-spacing:.02em;cursor:pointer;
     background:linear-gradient(180deg,#FFE57A,#F2C230 55%,#E3A81C);box-shadow:0 12px 24px rgba(199,143,10,.30), inset 0 1.5px 0 #FFFBEA}
@@ -397,6 +398,41 @@
         </div>
       </div>
 
+
+      <div class="card">
+        <h3>Maintenance Music — Top 5 Songs</h3>
+        <p class="who" style="text-align:left;margin-top:2px">Jo song select karoge, maintenance screen par wahi automatic bajega. Select karke neeche Save Settings dabao.</p>
+        <div class="row">
+          <div class="lab"><b>Calm Piano</b><span>Maintenance screen music</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/track1-calm-piano.mp3">&#9654; Suno</button>
+          <input type="radio" name="maintMusic" value="track1" style="width:22px;height:22px;accent-color:#C78F0A">
+        </div>
+        <div class="row">
+          <div class="lab"><b>Morning Flute</b><span>Maintenance screen music</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/track2-morning-flute.mp3">&#9654; Suno</button>
+          <input type="radio" name="maintMusic" value="track2" style="width:22px;height:22px;accent-color:#C78F0A">
+        </div>
+        <div class="row">
+          <div class="lab"><b>Golden Sitar</b><span>Maintenance screen music</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/track3-golden-sitar.mp3">&#9654; Suno</button>
+          <input type="radio" name="maintMusic" value="track3" style="width:22px;height:22px;accent-color:#C78F0A">
+        </div>
+        <div class="row">
+          <div class="lab"><b>Soft Synth</b><span>Maintenance screen music</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/track4-soft-synth.mp3">&#9654; Suno</button>
+          <input type="radio" name="maintMusic" value="track4" style="width:22px;height:22px;accent-color:#C78F0A">
+        </div>
+        <div class="row">
+          <div class="lab"><b>Nature Breeze</b><span>Maintenance screen music</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/track5-nature-breeze.mp3">&#9654; Suno</button>
+          <input type="radio" name="maintMusic" value="track5" style="width:22px;height:22px;accent-color:#C78F0A">
+        </div>
+        <div class="row">
+          <div class="lab"><b>Music OFF</b><span>Maintenance screen par koi music nahi</span></div>
+          <input type="radio" name="maintMusic" value="off" style="width:22px;height:22px;accent-color:#C78F0A">
+        </div>
+      </div>
+
       <div class="card">
         <h3>Messages for Users</h3>
         <label class="f" for="inAnnouncement">Announcement (shows at the top of the Home screen)</label>
@@ -450,7 +486,7 @@ const DOC_URL = FS_BASE + "/config/app";
 const COLL_URL = FS_BASE + "/config?documentId=app";
 const USERS_URL = FS_BASE + "/users?pageSize=300";
 const GUESTS_URL = FS_BASE + "/guests?pageSize=300";
-const FIELDS = ["maintenance", "announcement", "aiScan", "photoScan", "billSection", "whatsapp", "updateNotice", "codeCountText", "cfgV"];
+const FIELDS = ["maintenance", "announcement", "aiScan", "photoScan", "billSection", "whatsapp", "updateNotice", "codeCountText", "maintMusic", "cfgV"];
 
 const app = initializeApp(firebaseConfig);
 const auth = initializeAuth(app, { persistence: indexedDBLocalPersistence, popupRedirectResolver: browserPopupRedirectResolver });
@@ -530,7 +566,7 @@ onAuthStateChanged(auth, async user => {
 
 /* ---------- app controls: config/app (unchanged flow) ---------- */
 function parseDoc(doc) {
-  const c = { maintenance: false, announcement: "", aiScan: true, photoScan: true, billSection: true, whatsapp: true, updateNotice: "", codeCountText: "10K+", cfgV: 0 };
+  const c = { maintenance: false, announcement: "", aiScan: true, photoScan: true, billSection: true, whatsapp: true, updateNotice: "", codeCountText: "10K+", maintMusic: "track1", cfgV: 0 };
   const f = (doc && doc.fields) || {};
   const bv = k => (f[k] && typeof f[k].booleanValue === "boolean") ? f[k].booleanValue : null;
   const sv = k => (f[k] && typeof f[k].stringValue === "string") ? f[k].stringValue : null;
@@ -543,6 +579,7 @@ function parseDoc(doc) {
   if ((v = bv("whatsapp")) !== null) c.whatsapp = v;
   if ((v = sv("updateNotice")) !== null) c.updateNotice = v;
   if ((v = sv("codeCountText")) !== null) c.codeCountText = v;
+  if ((v = sv("maintMusic")) !== null) c.maintMusic = v;
   if (f.cfgV && f.cfgV.integerValue != null) c.cfgV = parseInt(f.cfgV.integerValue, 10) || 0;
   return c;
 }
@@ -556,6 +593,7 @@ function fillForm(c) {
   $("swPhotoScan").checked = c.photoScan !== false;
   $("swBillSection").checked = c.billSection !== false;
   $("swWhatsapp").checked = c.whatsapp !== false;
+  document.querySelectorAll('input[name="maintMusic"]').forEach(r => { r.checked = (r.value === (c.maintMusic || "track1")); });
   paintMntState();
 }
 function paintMntState() {
@@ -565,6 +603,19 @@ function paintMntState() {
   el.className = "mnt-state " + (on ? "on" : "off");
 }
 $("swMaintenance").addEventListener("change", paintMntState);
+/* maintenance music preview (ek hi audio element) */
+const __prevAudio = new Audio();
+document.querySelectorAll("[data-preview]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const url = btn.getAttribute("data-preview");
+    if (__prevAudio.src === url && !__prevAudio.paused) { __prevAudio.pause(); btn.innerHTML = "&#9654; Suno"; return; }
+    document.querySelectorAll("[data-preview]").forEach(b => b.innerHTML = "&#9654; Suno");
+    __prevAudio.src = url; __prevAudio.play().catch(() => {});
+    btn.innerHTML = "&#10074;&#10074; Roko";
+  });
+});
+__prevAudio.addEventListener("ended", () => document.querySelectorAll("[data-preview]").forEach(b => b.innerHTML = "&#9654; Suno"));
+
 
 async function loadConfig() {
   setStatus($("saveStatus"), "Loading current settings…", "dim");
@@ -598,6 +649,7 @@ $("saveBtn").addEventListener("click", async () => {
     whatsapp: { booleanValue: $("swWhatsapp").checked },
     updateNotice: { stringValue: $("inUpdateNotice").value },
     codeCountText: { stringValue: $("inCodeCount").value.trim() || "10K+" },
+    maintMusic: { stringValue: (document.querySelector('input[name="maintMusic"]:checked') || {}).value || "track1" },
     cfgV: { integerValue: String(newV) }
   }};
   try {
