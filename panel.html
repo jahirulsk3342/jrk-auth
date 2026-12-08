@@ -312,6 +312,14 @@
         </div>
       </div>
       <div class="card">
+        <h3>Guests <span class="onlytag">Only You</span></h3>
+        <div class="mgrid">
+          <div class="mtile"><span class="stat-num" id="stGuests">–</span><span class="stat-lab">Total Guests</span></div>
+          <div class="mtile"><span class="stat-num" id="stGuestsToday">–</span><span class="stat-lab">Active Today</span></div>
+        </div>
+        <div id="guestList" style="margin-top:12px"><p class="empty">No guests yet.</p></div>
+      </div>
+      <div class="card">
         <h3>Users by City</h3>
         <div id="cityList"><p class="empty">No users yet.</p></div>
       </div>
@@ -441,6 +449,7 @@ const FS_BASE = "https://firestore.googleapis.com/v1/projects/jrk-mobile-ic-chec
 const DOC_URL = FS_BASE + "/config/app";
 const COLL_URL = FS_BASE + "/config?documentId=app";
 const USERS_URL = FS_BASE + "/users?pageSize=300";
+const GUESTS_URL = FS_BASE + "/guests?pageSize=300";
 const FIELDS = ["maintenance", "announcement", "aiScan", "photoScan", "billSection", "whatsapp", "updateNotice", "codeCountText", "cfgV"];
 
 const app = initializeApp(firebaseConfig);
@@ -449,6 +458,7 @@ const $ = id => document.getElementById(id);
 let currentUser = null;
 let currentCfgV = 0;
 let USERS = [];
+let GUESTS = [];
 let detailUid = null;
 
 function show(view) {
@@ -635,7 +645,7 @@ function parseUserDoc(doc) {
     uid: uid,
     name: g("name") || "", city: g("city") || "", country: g("country") || "",
     countryFlag: g("countryFlag") || "", mobile: g("mobile") || "", email: g("email") || "",
-    accountId: g("accountId") || "", provider: g("provider") || "",
+    accountId: g("accountId") || "", provider: g("provider") || "", guestId: g("guestId") || "",
     createdAt: isNaN(cms) ? 0 : cms,
     suspended: g("suspended") === true,
     hasData: dataStr.length > 0, dataStr: dataStr
@@ -655,6 +665,7 @@ async function loadUsers() {
     }
     setStatus($("dashStatus"), "", "");
     setStatus($("usersStatus"), "", "");
+    await loadGuests(token);
     renderDashboard();
     renderUsers();
     if (detailUid) { const u = USERS.find(x => x.uid === detailUid); if (u) renderDetail(u); }
@@ -690,6 +701,48 @@ function countUp(el, target) {
   }
   requestAnimationFrame(frame);
 }
+
+/* ---------- guests (anonymous, 2.7.85) ---------- */
+function parseGuestDoc(doc) {
+  const f = (doc && doc.fields) || {};
+  const g = k => fsVal(f[k]);
+  const id = String((doc && doc.name) || "").split("/").pop();
+  let la = Date.parse(g("lastActive") || "");
+  if (isNaN(la) && doc && doc.updateTime) la = Date.parse(doc.updateTime);
+  let fs = Date.parse(g("firstSeen") || "");
+  return {
+    id: id,
+    firstSeen: isNaN(fs) ? 0 : fs,
+    lastActive: isNaN(la) ? 0 : la,
+    appVersion: g("appVersion") || "",
+    opens: parseInt(g("opens"), 10) || 0
+  };
+}
+async function loadGuests(token) {
+  try {
+    const r = await fetch(GUESTS_URL, { headers: { "Authorization": "Bearer " + token } });
+    if (!r.ok) { GUESTS = []; return; }
+    const j = await r.json();
+    GUESTS = (j.documents || []).map(parseGuestDoc).sort((a, b) => b.lastActive - a.lastActive);
+  } catch (e) { GUESTS = []; }
+}
+function renderGuests() {
+  const el = $("guestList"); if (!el) return;
+  // aaj ki shuruaat IST me (UTC+5:30)
+  const istNow = Date.now() + (5.5 * 60 * 60 * 1000);
+  const istDayStartUtc = Math.floor(istNow / 86400000) * 86400000 - (5.5 * 60 * 60 * 1000);
+  const today = GUESTS.filter(g => g.lastActive >= istDayStartUtc).length;
+  countUp($("stGuests"), GUESTS.length);
+  countUp($("stGuestsToday"), today);
+  el.innerHTML = GUESTS.length
+    ? GUESTS.slice(0, 50).map(g =>
+        '<div class="cityrow"><span class="cityname">' + esc(g.id)
+        + ' <span style="color:var(--muted,#8a6a33);font-size:12px">v' + esc(g.appVersion || "—")
+        + ' · ' + g.opens + ' opens</span></span>'
+        + '<span class="countpill">' + esc(fmtDateTime(g.lastActive)) + '</span></div>').join("")
+    : '<p class="empty">No guests yet.</p>';
+}
+
 function renderDashboard() {
   const now = new Date();
   const dayMs = 24 * 60 * 60 * 1000;
@@ -706,6 +759,7 @@ function renderDashboard() {
   countUp($("stToday"), t);
   countUp($("stYday"), y);
   countUp($("stWeek"), w);
+  renderGuests();
   // real IC code count (owner only) — counted live from the public master list
   fetch("https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/codes.txt", { cache: "no-store" })
     .then(r => r.text())
@@ -783,6 +837,7 @@ function renderDetail(u) {
   const rows = [
     ["Name", u.name || "—"],
     ["Account ID", u.accountId || "—"],
+    ["Guest ID", u.guestId || "—"],
     ["Email", u.email || "—"],
     ["Mobile", u.mobile || "—"],
     ["City", u.city || "—"],
