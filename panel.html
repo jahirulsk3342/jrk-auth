@@ -288,6 +288,10 @@
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
         Sound Alert
       </button>
+      <button class="nav-item" type="button" data-nav="message">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg>
+        Message Alert
+      </button>
     </nav>
     <div class="drawer-foot">
       <button class="signout" id="signOutBtn" type="button">Sign Out</button>
@@ -393,9 +397,7 @@
 
 
       <div class="card">
-        <h3>Messages for Users</h3>
-        <label class="f" for="inAnnouncement">Announcement (shows at the top of the Home screen)</label>
-        <textarea id="inAnnouncement" placeholder="Example: New IC codes added today."></textarea>
+        <h3>Update Message</h3>
         <label class="f" for="inUpdateNotice">Update Notice (shows in the app Settings)</label>
         <textarea id="inUpdateNotice" placeholder="Example: A new version is coming this week."></textarea>
       </div>
@@ -509,6 +511,19 @@
       <button class="btn-gold" id="saveBtn2" type="button">Save Settings</button>
       <p class="status" id="saveStatus2"></p>
     </section>
+
+    <!-- MESSAGE ALERT -->
+    <section id="view-message" class="view hidden">
+      <div class="page-head"><h2>Message Alert</h2><p>Announcement message — app khulne par users ko popup mein dikhega</p></div>
+      <div class="card">
+        <h3>Announcement Message</h3>
+        <label class="f" for="inAnnouncement">Message likho — Save karte hi sab users ko dikhega</label>
+        <textarea id="inAnnouncement" placeholder="Example: New IC codes added today."></textarea>
+        <p class="who" style="text-align:left;margin-top:8px">Message badloge to popup dobara dikhega. Khali chhodkar Save karoge to koi announcement nahi dikhega.</p>
+      </div>
+      <button class="btn-gold" id="saveBtn3" type="button">Save Settings</button>
+      <p class="status" id="saveStatus3"></p>
+    </section>
   </main>
 </div>
 
@@ -549,7 +564,7 @@ function closeDrawer() { $("drawer").classList.remove("on"); $("scrim").classLis
 $("menuBtn").addEventListener("click", openDrawer);
 $("scrim").addEventListener("click", closeDrawer);
 function navTo(view) {
-  ["dashboard", "users", "detail", "controls", "sound"].forEach(v => {
+  ["dashboard", "users", "detail", "controls", "sound", "message"].forEach(v => {
     const el = $("view-" + v); if (el) el.classList.toggle("hidden", v !== view);
   });
   const active = view === "detail" ? "users" : view;
@@ -713,6 +728,7 @@ async function doSaveSettings(btn, statusEl) {
 }
 $("saveBtn").addEventListener("click", () => doSaveSettings($("saveBtn"), $("saveStatus")));
 $("saveBtn2").addEventListener("click", () => doSaveSettings($("saveBtn2"), $("saveStatus2")));
+$("saveBtn3").addEventListener("click", () => doSaveSettings($("saveBtn3"), $("saveStatus3")));
 
 /* ---------- users data ---------- */
 function fsVal(v) {
