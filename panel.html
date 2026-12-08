@@ -284,6 +284,10 @@
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>
         App Controls
       </button>
+      <button class="nav-item" type="button" data-nav="sound">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+        Sound Alert
+      </button>
     </nav>
     <div class="drawer-foot">
       <button class="signout" id="signOutBtn" type="button">Sign Out</button>
@@ -399,39 +403,6 @@
       </div>
 
 
-      <div class="card">
-        <h3>Maintenance Music — Top 5 Songs</h3>
-        <p class="who" style="text-align:left;margin-top:2px">Jo song select karoge, maintenance screen par wahi automatic bajega. Select karke neeche Save Settings dabao.</p>
-        <div class="row">
-          <div class="lab"><b>Calm Piano</b><span>Maintenance screen music</span></div>
-          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/track1-calm-piano.mp3">&#9654; Suno</button>
-          <input type="radio" name="maintMusic" value="track1" style="width:22px;height:22px;accent-color:#C78F0A">
-        </div>
-        <div class="row">
-          <div class="lab"><b>Morning Flute</b><span>Maintenance screen music</span></div>
-          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/track2-morning-flute.mp3">&#9654; Suno</button>
-          <input type="radio" name="maintMusic" value="track2" style="width:22px;height:22px;accent-color:#C78F0A">
-        </div>
-        <div class="row">
-          <div class="lab"><b>Golden Sitar</b><span>Maintenance screen music</span></div>
-          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/track3-golden-sitar.mp3">&#9654; Suno</button>
-          <input type="radio" name="maintMusic" value="track3" style="width:22px;height:22px;accent-color:#C78F0A">
-        </div>
-        <div class="row">
-          <div class="lab"><b>Soft Synth</b><span>Maintenance screen music</span></div>
-          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/track4-soft-synth.mp3">&#9654; Suno</button>
-          <input type="radio" name="maintMusic" value="track4" style="width:22px;height:22px;accent-color:#C78F0A">
-        </div>
-        <div class="row">
-          <div class="lab"><b>Nature Breeze</b><span>Maintenance screen music</span></div>
-          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/track5-nature-breeze.mp3">&#9654; Suno</button>
-          <input type="radio" name="maintMusic" value="track5" style="width:22px;height:22px;accent-color:#C78F0A">
-        </div>
-        <div class="row">
-          <div class="lab"><b>Music OFF</b><span>Maintenance screen par koi music nahi</span></div>
-          <input type="radio" name="maintMusic" value="off" style="width:22px;height:22px;accent-color:#C78F0A">
-        </div>
-      </div>
 
       <div class="card">
         <h3>Messages for Users</h3>
@@ -471,6 +442,71 @@
       <button class="btn-gold" id="saveBtn" type="button">Save Settings</button>
       <p class="status" id="saveStatus"></p>
       <p class="who" id="whoLine"></p>
+    </section>
+
+    <!-- SOUND ALERT -->
+    <section id="view-sound" class="view hidden">
+      <div class="page-head"><h2>Sound Alert</h2><p>Maintenance screen ki voice — jo select karoge wahi automatic bajegi</p></div>
+      <div class="card">
+        <h3>Maintenance Voice — Top 10</h3>
+        <p class="who" style="text-align:left;margin-top:2px">Har voice pehle Hindi, phir English bolegi. Suno dabakar suno, select karke neeche Save Settings dabao.</p>
+        <div class="row">
+          <div class="lab"><b>1. Male Voice 1</b><span>Hindi + English announcement — maintenance screen par automatic</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice1-male.mp3">&#9654; Suno</button>
+          <input type="radio" name="maintMusic" value="voice1" style="width:22px;height:22px;accent-color:#C78F0A">
+        </div>
+        <div class="row">
+          <div class="lab"><b>2. Female Voice 2</b><span>Hindi + English announcement — maintenance screen par automatic</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice2-female.mp3">&#9654; Suno</button>
+          <input type="radio" name="maintMusic" value="voice2" style="width:22px;height:22px;accent-color:#C78F0A">
+        </div>
+        <div class="row">
+          <div class="lab"><b>3. Male Voice 3</b><span>Announcement style — maintenance screen par automatic</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice3-male.mp3">&#9654; Suno</button>
+          <input type="radio" name="maintMusic" value="voice3" style="width:22px;height:22px;accent-color:#C78F0A">
+        </div>
+        <div class="row">
+          <div class="lab"><b>4. Female Voice 4</b><span>Soft deep voice — maintenance screen par automatic</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice4-female.mp3">&#9654; Suno</button>
+          <input type="radio" name="maintMusic" value="voice4" style="width:22px;height:22px;accent-color:#C78F0A">
+        </div>
+        <div class="row">
+          <div class="lab"><b>5. Male Voice 5</b><span>Deep voice — maintenance screen par automatic</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice5-male.mp3">&#9654; Suno</button>
+          <input type="radio" name="maintMusic" value="voice5" style="width:22px;height:22px;accent-color:#C78F0A">
+        </div>
+        <div class="row">
+          <div class="lab"><b>6. Female Voice 6</b><span>Cheerful voice — maintenance screen par automatic</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice6-female.mp3">&#9654; Suno</button>
+          <input type="radio" name="maintMusic" value="voice6" style="width:22px;height:22px;accent-color:#C78F0A">
+        </div>
+        <div class="row">
+          <div class="lab"><b>7. Male Voice 7</b><span>Friendly voice — maintenance screen par automatic</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice7-male.mp3">&#9654; Suno</button>
+          <input type="radio" name="maintMusic" value="voice7" style="width:22px;height:22px;accent-color:#C78F0A">
+        </div>
+        <div class="row">
+          <div class="lab"><b>8. Female Voice 8</b><span>Energetic voice — maintenance screen par automatic</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice8-female.mp3">&#9654; Suno</button>
+          <input type="radio" name="maintMusic" value="voice8" style="width:22px;height:22px;accent-color:#C78F0A">
+        </div>
+        <div class="row">
+          <div class="lab"><b>9. Male Voice 9</b><span>Deep announcement voice — maintenance screen par automatic</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice9-male.mp3">&#9654; Suno</button>
+          <input type="radio" name="maintMusic" value="voice9" style="width:22px;height:22px;accent-color:#C78F0A">
+        </div>
+        <div class="row">
+          <div class="lab"><b>10. Female Voice 10</b><span>Animated voice — maintenance screen par automatic</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice10-female.mp3">&#9654; Suno</button>
+          <input type="radio" name="maintMusic" value="voice10" style="width:22px;height:22px;accent-color:#C78F0A">
+        </div>
+        <div class="row">
+          <div class="lab"><b>Sound OFF</b><span>Maintenance screen par koi awaaz nahi</span></div>
+          <input type="radio" name="maintMusic" value="off" style="width:22px;height:22px;accent-color:#C78F0A">
+        </div>
+      </div>
+      <button class="btn-gold" id="saveBtn2" type="button">Save Settings</button>
+      <p class="status" id="saveStatus2"></p>
     </section>
   </main>
 </div>
@@ -512,7 +548,7 @@ function closeDrawer() { $("drawer").classList.remove("on"); $("scrim").classLis
 $("menuBtn").addEventListener("click", openDrawer);
 $("scrim").addEventListener("click", closeDrawer);
 function navTo(view) {
-  ["dashboard", "users", "detail", "controls"].forEach(v => {
+  ["dashboard", "users", "detail", "controls", "sound"].forEach(v => {
     const el = $("view-" + v); if (el) el.classList.toggle("hidden", v !== view);
   });
   const active = view === "detail" ? "users" : view;
@@ -566,7 +602,7 @@ onAuthStateChanged(auth, async user => {
 
 /* ---------- app controls: config/app (unchanged flow) ---------- */
 function parseDoc(doc) {
-  const c = { maintenance: false, announcement: "", aiScan: true, photoScan: true, billSection: true, whatsapp: true, updateNotice: "", codeCountText: "10K+", maintMusic: "track1", cfgV: 0 };
+  const c = { maintenance: false, announcement: "", aiScan: true, photoScan: true, billSection: true, whatsapp: true, updateNotice: "", codeCountText: "10K+", maintMusic: "voice1", cfgV: 0 };
   const f = (doc && doc.fields) || {};
   const bv = k => (f[k] && typeof f[k].booleanValue === "boolean") ? f[k].booleanValue : null;
   const sv = k => (f[k] && typeof f[k].stringValue === "string") ? f[k].stringValue : null;
@@ -593,7 +629,7 @@ function fillForm(c) {
   $("swPhotoScan").checked = c.photoScan !== false;
   $("swBillSection").checked = c.billSection !== false;
   $("swWhatsapp").checked = c.whatsapp !== false;
-  document.querySelectorAll('input[name="maintMusic"]').forEach(r => { r.checked = (r.value === (c.maintMusic || "track1")); });
+  document.querySelectorAll('input[name="maintMusic"]').forEach(r => { r.checked = (r.value === (c.maintMusic || "voice1")); });
   paintMntState();
 }
 function paintMntState() {
@@ -635,10 +671,9 @@ async function loadConfig() {
   }
 }
 
-$("saveBtn").addEventListener("click", async () => {
-  const btn = $("saveBtn");
+async function doSaveSettings(btn, statusEl) {
   btn.disabled = true;
-  setStatus($("saveStatus"), "Saving…", "dim");
+  setStatus(statusEl, "Saving…", "dim");
   const newV = (currentCfgV || 0) + 1;
   const body = { fields: {
     maintenance: { booleanValue: $("swMaintenance").checked },
@@ -649,7 +684,7 @@ $("saveBtn").addEventListener("click", async () => {
     whatsapp: { booleanValue: $("swWhatsapp").checked },
     updateNotice: { stringValue: $("inUpdateNotice").value },
     codeCountText: { stringValue: $("inCodeCount").value.trim() || "10K+" },
-    maintMusic: { stringValue: (document.querySelector('input[name="maintMusic"]:checked') || {}).value || "track1" },
+    maintMusic: { stringValue: (document.querySelector('input[name="maintMusic"]:checked') || {}).value || "voice1" },
     cfgV: { integerValue: String(newV) }
   }};
   try {
@@ -669,12 +704,14 @@ $("saveBtn").addEventListener("click", async () => {
     }
     if (!r.ok) throw new Error("http " + r.status);
     currentCfgV = newV;
-    setStatus($("saveStatus"), "Saved. Every app will pick this up the next time it opens.", "ok");
+    setStatus(statusEl, "Saved. Every app will pick this up the next time it opens.", "ok");
   } catch (e) {
-    setStatus($("saveStatus"), "Save failed. Check your internet and try again.", "err");
+    setStatus(statusEl, "Save failed. Check your internet and try again.", "err");
   }
   btn.disabled = false;
-});
+}
+$("saveBtn").addEventListener("click", () => doSaveSettings($("saveBtn"), $("saveStatus")));
+$("saveBtn2").addEventListener("click", () => doSaveSettings($("saveBtn2"), $("saveStatus2")));
 
 /* ---------- users data ---------- */
 function fsVal(v) {
