@@ -233,7 +233,7 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = { apiKey: "AIzaSyBwgBI0vunSSxYAjrYjdbPAUa2F_DBwEfo", authDomain: "jrk-mobile-ic-checker.firebaseapp.com", projectId: "jrk-mobile-ic-checker" };
 
@@ -294,7 +294,9 @@ async function handback(user) {
 
 // Main completion path for both flows.
 onAuthStateChanged(auth, function (user) {
-  if (user) {
+  // Purana browser login par seedha wapas NAHI bhejna — Gmail list khulni chahiye.
+  // Handback sirf tab jab Google redirect shuru hua tha ya email-link complete ho raha hai.
+  if (user && (sessionStorage.getItem("auGoogleStarted") || completingEmailLink)) {
     handback(user);
   }
 });
@@ -372,7 +374,9 @@ async function startGoogleRedirect() {
   sessionStorage.setItem("auGoogleStarted", "1");
   showLoading("Opening Google sign-in…");
   try {
-    await signInWithRedirect(auth, new GoogleAuthProvider());
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    await signInWithRedirect(auth, provider);
   } catch (e) {
     sessionStorage.removeItem("auGoogleStarted");
     genericError();
@@ -389,16 +393,12 @@ async function runGoogleFlow() {
     redirectResult = null;
   }
   if (redirectResult && redirectResult.user) {
-    // Handback happens via onAuthStateChanged.
     handback(redirectResult.user);
     return;
   }
-  if (auth.currentUser) {
-    handback(auth.currentUser);
-    return;
-  }
-  if (fresh || !sessionStorage.getItem("auGoogleStarted")) {
-    sessionStorage.removeItem("auGoogleStarted");
+  if (!sessionStorage.getItem("auGoogleStarted")) {
+    // Pehli entry: purana browser login saaf karke hamesha Gmail list kholo.
+    try { await signOut(auth); } catch (e) {}
     await startGoogleRedirect();
   } else {
     showError("Google sign-in did not complete. Please try again.", "Try Again", function () {
