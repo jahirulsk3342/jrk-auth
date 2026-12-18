@@ -233,15 +233,16 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { initializeAuth, indexedDBLocalPersistence, browserPopupRedirectResolver, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = { apiKey: "AIzaSyBwgBI0vunSSxYAjrYjdbPAUa2F_DBwEfo", authDomain: "jrk-mobile-ic-checker.firebaseapp.com", projectId: "jrk-mobile-ic-checker" };
 
 const app = initializeApp(firebaseConfig);
-const auth = initializeAuth(app, { persistence: indexedDBLocalPersistence, popupRedirectResolver: browserPopupRedirectResolver });
+const auth = getAuth(app);
 
 const params = new URLSearchParams(window.location.search);
 const mode = params.get("mode");
+const fresh = params.get("fresh");
 
 // ---- State handling -------------------------------------------------------
 const stateIds = ["state-loading", "state-choice", "state-email", "state-sent", "state-returning", "state-error"];
@@ -368,18 +369,8 @@ document.getElementById("email-form").addEventListener("submit", async function 
 
 // ---- Google flow ------------------------------------------------------------
 async function startGoogleRedirect() {
-  showLoading("Opening Google sign-in…");
-  // Popup first: the full-page redirect result is silently dropped by some
-  // browsers (third-party storage partitioning on the auth handler iframe).
-  try {
-    const res = await signInWithPopup(auth, new GoogleAuthProvider());
-    if (res && res.user) { handback(res.user); return; }
-  } catch (e) {
-    const code = (e && e.code) || "";
-    if (code === "auth/popup-closed-by-user") { genericError(); return; }
-    // Popup blocked / unsupported: fall through to the redirect route.
-  }
   sessionStorage.setItem("auGoogleStarted", "1");
+  showLoading("Opening Google sign-in…");
   try {
     await signInWithRedirect(auth, new GoogleAuthProvider());
   } catch (e) {
@@ -406,7 +397,8 @@ async function runGoogleFlow() {
     handback(auth.currentUser);
     return;
   }
-  if (!sessionStorage.getItem("auGoogleStarted")) {
+  if (fresh || !sessionStorage.getItem("auGoogleStarted")) {
+    sessionStorage.removeItem("auGoogleStarted");
     await startGoogleRedirect();
   } else {
     showError("Google sign-in did not complete. Please try again.", "Try Again", function () {
