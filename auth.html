@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Mobile iC Checker — Sign In</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -184,10 +187,6 @@
           </svg>
           Sign in with Google
         </button>
-        <div class="divider">OR</div>
-        <button type="button" class="btn secondary" id="btn-choice-email">
-          Sign in with Email Link
-        </button>
       </section>
 
       <!-- Email form state -->
@@ -230,6 +229,27 @@
     </div>
   </main>
 
+<script>
+// Login already done (tokens in fragment): show English success and open
+// the app immediately, without waiting for Firebase to load on slow net.
+(function(){
+  try{
+    var frag=window.location.hash||"";
+    if(frag.indexOf("i=")<0)return;
+    window.__auTokenHandled=true;
+    var ids=["state-loading","state-choice","state-email","state-sent","state-returning","state-error"];
+    ids.forEach(function(s){document.getElementById(s).classList.toggle("active",s==="state-returning")});
+    var btn=document.getElementById("btn-return-app");
+    btn.setAttribute("href","jrkicchecker://auth"+frag);
+    var triedKey="auReturnTried"+frag.slice(-24);
+    if(!sessionStorage.getItem(triedKey)){
+      sessionStorage.setItem(triedKey,"1");
+      setTimeout(function(){location.replace("jrkicchecker://auth"+frag)},350);
+    }
+    setTimeout(function(){btn.style.display=""},2500);
+  }catch(e){}
+})();
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -283,7 +303,7 @@ async function handback(user) {
     const refreshToken = user.refreshToken;
     const frag = "#i=" + encodeURIComponent(idToken) + "&r=" + encodeURIComponent(refreshToken);
     const deepLink = "jrkicchecker://auth" + frag;
-    const appLink = "https://jahirulsk3342.github.io/jrk-auth/return" + frag;
+    const appLink = "https://jahirulsk3342.github.io/jrk-auth/return?v=373&ts=" + Date.now() + frag;
     const btn = document.getElementById("btn-return-app");
     btn.setAttribute("href", deepLink);
     showState("state-returning");
@@ -431,7 +451,7 @@ async function runGoogleFlow() {
 document.getElementById("btn-choice-google").addEventListener("click", function () {
   startGooglePopup();
 });
-document.getElementById("btn-choice-email").addEventListener("click", function () {
+const _emailBtn=document.getElementById("btn-choice-email"); if(_emailBtn) _emailBtn.addEventListener("click", function () {
   const url = new URL(window.location.href);
   url.searchParams.set("mode", "emaillink");
   window.location.href = url.toString();
@@ -439,6 +459,25 @@ document.getElementById("btn-choice-email").addEventListener("click", function (
 
 // ---- Entry point --------------------------------------------------------------
 (function init() {
+  if (window.__auTokenHandled) return;
+  // Tokens in the fragment = login already done. Never show the login
+  // choice again (that caused the repeat-login loop when the App Link
+  // was not verified and Chrome loaded this page instead of the app).
+  try {
+    const frag = window.location.hash || "";
+    if (frag.indexOf("i=") >= 0) {
+      const btn = document.getElementById("btn-return-app");
+      btn.setAttribute("href", "jrkicchecker://auth" + frag);
+      showState("state-returning");
+      const triedKey = "auReturnTried" + frag.slice(-24);
+      if (!sessionStorage.getItem(triedKey)) {
+        sessionStorage.setItem(triedKey, "1");
+        setTimeout(function () { location.replace("jrkicchecker://auth" + frag); }, 350);
+      }
+      setTimeout(function () { btn.style.display = ""; }, 2500);
+      return;
+    }
+  } catch (e) {}
   // Email-link completion takes priority on any load / any mode.
   if (isSignInWithEmailLink(auth, window.location.href)) {
     const savedEmail = localStorage.getItem("auEmailLink");
