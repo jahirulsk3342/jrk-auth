@@ -216,9 +216,8 @@
       <!-- Returning state -->
       <section id="state-returning" class="state center">
         <div class="spinner" aria-hidden="true"></div>
-        <p class="msg"><strong>Returning to the app…</strong></p>
-        <p class="small" style="margin-top:8px;">If the app does not open automatically, tap the button below.</p>
-        <a class="btn" id="btn-return-app" href="#">Return to the App</a>
+        <p class="msg"><strong>Login ho gaya…</strong></p>
+        <a class="btn" id="btn-return-app" href="#" style="display:none;">Open Mobile iC Checker App</a>
       </section>
 
       <!-- Error state -->
@@ -282,10 +281,16 @@ async function handback(user) {
   try {
     const idToken = await user.getIdToken();
     const refreshToken = user.refreshToken;
-    const deepLink = "jrkicchecker://auth#i=" + encodeURIComponent(idToken) + "&r=" + encodeURIComponent(refreshToken);
-    document.getElementById("btn-return-app").setAttribute("href", deepLink);
+    const frag = "#i=" + encodeURIComponent(idToken) + "&r=" + encodeURIComponent(refreshToken);
+    const deepLink = "jrkicchecker://auth" + frag;
+    const appLink = "https://jahirulsk3342.github.io/jrk-auth/return" + frag;
+    const btn = document.getElementById("btn-return-app");
+    btn.setAttribute("href", deepLink);
     showState("state-returning");
-    location.replace(deepLink);
+    // Automatic: verified App Link seedha app kholta hai, koi button nahi.
+    location.replace(appLink);
+    // Sirf atke tabhi fallback button dikhao
+    setTimeout(function(){ btn.style.display=""; }, 4000);
   } catch (e) {
     handedBack = false;
     genericError();
@@ -389,7 +394,7 @@ async function startGooglePopup() {
     throw new Error("no-user");
   } catch (e) {
     const code = e && e.code ? e.code : "";
-    if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+    if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment" || code === "auth/internal-error" || code === "auth/network-request-failed") {
       // Popup block hua to redirect fallback
       try { await signInWithRedirect(auth, googleProvider()); return; } catch (e2) {}
     }
@@ -399,7 +404,7 @@ async function startGooglePopup() {
       return;
     }
     sessionStorage.removeItem("auGoogleStarted");
-    showError("Google sign-in did not complete. Please tap below and choose your Gmail account.", "Sign in with Google", function () { startGooglePopup(); });
+    showError("Google sign-in did not complete ("+(code||"unknown")+"). Please tap below and choose your Gmail account.", "Sign in with Google", function () { startGooglePopup(); });
   }
 }
 
