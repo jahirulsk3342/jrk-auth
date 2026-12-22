@@ -4,6 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
 <link rel="icon" href="data:," />
 <title>Admin Panel — JRK Mobile iC Checker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,13 +76,13 @@
   .signout{width:100%;background:#fff;border:1.5px solid var(--line);color:var(--brown2);border-radius:12px;
     padding:12px;font-size:14.5px;font-weight:800;cursor:pointer}
   .main{max-width:720px;margin:0 auto;padding:78px 14px 48px}
-  .page-head h2{font-family:"Archivo Black",sans-serif;font-size:21px;margin:2px 0 4px}
+  .page-head h2{font-family:"Archivo Black",sans-serif;font-size:24px;margin:2px 0 4px}
   .page-head p{margin:0;font-size:13.5px;color:var(--muted);font-weight:700}
   /* ---------- cards & stats ---------- */
-  .card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 16px;margin-top:16px;
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 16px;margin-top:18px;
     box-shadow:0 18px 40px rgba(156,110,6,.13), 0 4px 14px rgba(156,110,6,.07);position:relative;overflow:hidden}
   .card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#FFD54F,#E3A81C,#FFF0B3,#E3A81C,#FFD54F)}
-  .card h3{font-family:"Archivo Black",sans-serif;font-size:14.5px;margin:2px 0 10px;letter-spacing:.02em}
+  .card h3{font-family:"Archivo Black",sans-serif;font-size:17px;margin:2px 0 12px;letter-spacing:.01em}
   .sub{font-size:13.5px;color:var(--brown2);line-height:1.55;font-weight:600;margin:0}
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
   @media (min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
@@ -122,7 +125,7 @@
   #view-dashboard .goldband{animation:dashUp .55s .04s ease both}
   #view-dashboard .card{animation:dashUp .55s .1s ease both}
   #view-dashboard .sec-lab{animation:dashUp .55s .16s ease both}
-  #view-dashboard #newList .userrow{animation:dashUp .5s ease both}
+  #view-dashboard #dashUserList .userrow{animation:dashUp .5s ease both}
   #view-dashboard .ghost{animation:dashUp .55s .2s ease both}
   .goldband::after{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;pointer-events:none;
     background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
@@ -134,7 +137,7 @@
   .search svg{flex:0 0 19px;color:var(--muted)}
   .search input{flex:1;border:none;outline:none;background:none;font-family:inherit;font-size:15.5px;font-weight:600;
     color:var(--brown);min-height:50px}
-  .userrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(180deg,#FFFFFF,#FFFDF4);border:1.5px solid #E8CF8F;
+  .userrow{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:linear-gradient(180deg,#FFFFFF,#FFFDF4);border:1.5px solid #E8CF8F;
     border-radius:18px;padding:14px 15px 14px 18px;margin-top:11px;cursor:pointer;box-shadow:0 10px 22px rgba(156,110,6,.10);position:relative;overflow:hidden}
   .userrow::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#F6D365,#D9A92C 60%,#B8860B)}
   .userrow:active{transform:scale(.99)}
@@ -144,7 +147,7 @@
   .avatar.lg{width:60px;height:60px;flex-basis:60px;font-size:24px}
   .uinfo{flex:1;min-width:0}
   .uname{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .uname b{font-size:15.5px;font-weight:800;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .uname b{font-size:16px;font-weight:800;flex:1;min-width:0;overflow-wrap:anywhere}
   .umeta{display:flex;font-size:11px;color:var(--muted);font-weight:600;margin-top:3px;letter-spacing:.01em}
   .um1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .um2{flex:0 0 auto;white-space:nowrap}
@@ -204,6 +207,19 @@
   .who{text-align:center;font-size:13px;color:var(--muted);font-weight:700;margin-top:14px}
   .private{text-align:center;padding:10px 0 4px}
   .private h2{color:var(--danger);font-family:"Archivo Black",sans-serif;font-size:15px}
+  .sec-head{display:flex;align-items:center;gap:10px}
+  .sec-head h3{flex:1;margin-bottom:0}
+  .uemail{display:block;font-size:13.5px;color:var(--brown2);font-weight:700;margin-top:3px;overflow-wrap:anywhere;line-height:1.45}
+  .usub{display:block;font-size:12.5px;color:var(--muted);font-weight:700;margin-top:4px;line-height:1.5;overflow-wrap:anywhere}
+  .loginrow{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-top:1.5px dashed #F0DFA6}
+  .loginrow:first-of-type{border-top:none;padding-top:2px}
+  .logininfo{flex:1;min-width:0}
+  .loginname{display:block;font-size:15.5px;font-weight:800;overflow-wrap:anywhere}
+  .loginmeta{display:block;font-size:12.5px;color:var(--muted);font-weight:700;margin-top:3px;line-height:1.5;overflow-wrap:anywhere}
+  .datepill{flex:0 0 auto;white-space:nowrap;background:linear-gradient(180deg,#FFE57A,#F2C230);border:1.5px solid #B97E04;
+    color:var(--brown);border-radius:99px;font-size:11.5px;font-weight:800;padding:5px 10px;line-height:1.2;
+    box-shadow:inset 0 1px 0 #FFFBEA}
+  .card .search{margin-top:12px}
 </style>
 </head>
 <body>
@@ -278,7 +294,7 @@
       </button>
       <button class="nav-item" type="button" data-nav="users">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15.3c1.5.7 2.4 2 2.7 4.2"/></svg>
-        Users
+        All Users
       </button>
       <button class="nav-item" type="button" data-nav="controls">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>
@@ -305,18 +321,9 @@
   <main class="main">
     <!-- DASHBOARD -->
     <section id="view-dashboard" class="view">
-      <div class="page-head"><h2>Dashboard</h2><p>Your app members at a glance</p></div>
+      <div class="page-head"><h2>Dashboard</h2><p>All users, country and latest login</p></div>
       <p class="status left" id="dashStatus"></p>
-      <div class="goldband">
-        <div class="gb-cap">IC Codes · Real Count <span class="onlytag">Only You</span></div>
-        <div class="gb-row">
-          <div class="gb-cell big"><span class="gb-num" id="stCodes">–</span><span class="gb-lab">IC Codes</span></div>
-          <div class="gb-cell"><span class="gb-num" id="stCodesV">–</span><span class="gb-lab"><span class="dot g"></span>Verified</span></div>
-          <div class="gb-cell"><span class="gb-num" id="stCodesA">–</span><span class="gb-lab"><span class="dot o"></span>Andaza</span></div>
-        </div>
-      </div>
       <div class="card">
-        <h3>Members</h3>
         <div class="mgrid">
           <div class="mtile"><span class="stat-num" id="stTotal">–</span><span class="stat-lab">Total Users</span></div>
           <div class="mtile"><span class="stat-num" id="stToday">–</span><span class="stat-lab">New Today</span></div>
@@ -325,27 +332,43 @@
         </div>
       </div>
       <div class="card">
-        <h3>Users by Country <span class="onlytag">Only You</span></h3>
-        <p class="empty" style="margin:4px 0 10px">Country detected automatically at Gmail sign-in. Gmail ID only.</p>
+        <div class="sec-head"><h3>All Users</h3><span class="countpill" id="dashUsersCount">0</span></div>
+        <div class="search">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+          <input type="text" id="dashUserSearch" placeholder="Search name, Gmail or ID" autocomplete="off">
+        </div>
+        <div id="dashUserList"><p class="empty">Loading users…</p></div>
+      </div>
+      <div class="card">
+        <h3>Users by Country</h3>
+        <p class="empty" style="margin:0 0 8px">Country from Gmail sign-in.</p>
         <div id="countryList"><p class="empty">No users yet.</p></div>
-        <h3 style="margin-top:16px">Latest Login</h3>
+      </div>
+      <div class="card">
+        <h3>Latest Login</h3>
         <div id="latestLoginList"><p class="empty">No login yet.</p></div>
       </div>
       <div class="card">
         <h3>Users by City</h3>
         <div id="cityList"><p class="empty">No users yet.</p></div>
       </div>
-      <h3 class="sec-lab">Newest Members</h3>
-      <div id="newList"><p class="empty">No users yet.</p></div>
+      <div class="goldband">
+        <div class="gb-cap">IC Codes · Real Count <span class="onlytag">Only You</span></div>
+        <div class="gb-row">
+          <div class="gb-cell big"><span class="gb-num" id="stCodes">–</span><span class="gb-lab">IC Codes</span></div>
+          <div class="gb-cell"><span class="gb-num" id="stCodesV">–</span><span class="gb-lab"><span class="dot g"></span>Verified</span></div>
+          <div class="gb-cell"><span class="gb-num" id="stCodesA">–</span><span class="gb-lab"><span class="dot o"></span>Andaza</span></div>
+        </div>
+      </div>
       <button class="ghost" id="dashRefresh" type="button">Refresh</button>
     </section>
 
     <!-- USERS -->
     <section id="view-users" class="view hidden">
-      <div class="page-head"><h2>Users</h2><p id="usersCount">All registered accounts</p></div>
+      <div class="page-head"><h2>All Users</h2><p id="usersCount">All registered accounts</p></div>
       <div class="search">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
-        <input type="text" id="userSearch" placeholder="Search name, Account ID, email or mobile" autocomplete="off">
+        <input type="text" id="userSearch" placeholder="Search name, Gmail or ID" autocomplete="off">
       </div>
       <p class="status left" id="usersStatus"></p>
       <div id="userList"></div>
@@ -439,7 +462,7 @@
 
     <!-- SOUND ALERT -->
     <section id="view-sound" class="view hidden">
-      <div class="page-head"><h2>Sound Alert</h2><p>Maintenance screen ki voice — jo select karoge wahi automatic bajegi</p></div>
+      <div class="page-head"><h2>Sound Alert</h2><p>Maintenance screen voice — the selected voice plays automatically</p></div>
       <div class="card">
         <div class="row" style="border-top:none;padding-top:2px">
           <div class="lab">
@@ -455,59 +478,59 @@
       </div>
       <div class="card">
         <h3>Maintenance Voice — Top 10</h3>
-        <p class="who" style="text-align:left;margin-top:2px">Har voice pehle Hindi, phir English bolegi. Suno dabakar suno, select karke neeche Save Settings dabao.</p>
+        <p class="who" style="text-align:left;margin-top:2px">Each voice speaks Hindi first, then English. Tap Play to listen, select one, then tap Save Settings below.</p>
         <div class="row">
-          <div class="lab"><b>1. Male Voice 1</b><span>Hindi + English announcement — maintenance screen par automatic</span></div>
-          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice1-male.mp3">&#9654; Suno</button>
+          <div class="lab"><b>1. Male Voice 1</b><span>Hindi + English announcement — plays on the maintenance screen</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice1-male.mp3">&#9654; Play</button>
           <input type="radio" name="maintMusic" value="voice1" style="width:22px;height:22px;accent-color:#C78F0A">
         </div>
         <div class="row">
-          <div class="lab"><b>2. Female Voice 2</b><span>Hindi + English announcement — maintenance screen par automatic</span></div>
-          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice2-female.mp3">&#9654; Suno</button>
+          <div class="lab"><b>2. Female Voice 2</b><span>Hindi + English announcement — plays on the maintenance screen</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice2-female.mp3">&#9654; Play</button>
           <input type="radio" name="maintMusic" value="voice2" style="width:22px;height:22px;accent-color:#C78F0A">
         </div>
         <div class="row">
-          <div class="lab"><b>3. Male Voice 3</b><span>Announcement style — maintenance screen par automatic</span></div>
-          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice3-male.mp3">&#9654; Suno</button>
+          <div class="lab"><b>3. Male Voice 3</b><span>Announcement style — plays on the maintenance screen</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice3-male.mp3">&#9654; Play</button>
           <input type="radio" name="maintMusic" value="voice3" style="width:22px;height:22px;accent-color:#C78F0A">
         </div>
         <div class="row">
-          <div class="lab"><b>4. Female Voice 4</b><span>Soft deep voice — maintenance screen par automatic</span></div>
-          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice4-female.mp3">&#9654; Suno</button>
+          <div class="lab"><b>4. Female Voice 4</b><span>Soft deep voice — plays on the maintenance screen</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice4-female.mp3">&#9654; Play</button>
           <input type="radio" name="maintMusic" value="voice4" style="width:22px;height:22px;accent-color:#C78F0A">
         </div>
         <div class="row">
-          <div class="lab"><b>5. Male Voice 5</b><span>Deep voice — maintenance screen par automatic</span></div>
-          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice5-male.mp3">&#9654; Suno</button>
+          <div class="lab"><b>5. Male Voice 5</b><span>Deep voice — plays on the maintenance screen</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice5-male.mp3">&#9654; Play</button>
           <input type="radio" name="maintMusic" value="voice5" style="width:22px;height:22px;accent-color:#C78F0A">
         </div>
         <div class="row">
-          <div class="lab"><b>6. Female Voice 6</b><span>Cheerful voice — maintenance screen par automatic</span></div>
-          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice6-female.mp3">&#9654; Suno</button>
+          <div class="lab"><b>6. Female Voice 6</b><span>Cheerful voice — plays on the maintenance screen</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice6-female.mp3">&#9654; Play</button>
           <input type="radio" name="maintMusic" value="voice6" style="width:22px;height:22px;accent-color:#C78F0A">
         </div>
         <div class="row">
-          <div class="lab"><b>7. Male Voice 7</b><span>Friendly voice — maintenance screen par automatic</span></div>
-          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice7-male.mp3">&#9654; Suno</button>
+          <div class="lab"><b>7. Male Voice 7</b><span>Friendly voice — plays on the maintenance screen</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice7-male.mp3">&#9654; Play</button>
           <input type="radio" name="maintMusic" value="voice7" style="width:22px;height:22px;accent-color:#C78F0A">
         </div>
         <div class="row">
-          <div class="lab"><b>8. Female Voice 8</b><span>Energetic voice — maintenance screen par automatic</span></div>
-          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice8-female.mp3">&#9654; Suno</button>
+          <div class="lab"><b>8. Female Voice 8</b><span>Energetic voice — plays on the maintenance screen</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice8-female.mp3">&#9654; Play</button>
           <input type="radio" name="maintMusic" value="voice8" style="width:22px;height:22px;accent-color:#C78F0A">
         </div>
         <div class="row">
-          <div class="lab"><b>9. Male Voice 9</b><span>Deep announcement voice — maintenance screen par automatic</span></div>
-          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice9-male.mp3">&#9654; Suno</button>
+          <div class="lab"><b>9. Male Voice 9</b><span>Deep announcement voice — plays on the maintenance screen</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice9-male.mp3">&#9654; Play</button>
           <input type="radio" name="maintMusic" value="voice9" style="width:22px;height:22px;accent-color:#C78F0A">
         </div>
         <div class="row">
-          <div class="lab"><b>10. Female Voice 10</b><span>Animated voice — maintenance screen par automatic</span></div>
-          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice10-female.mp3">&#9654; Suno</button>
+          <div class="lab"><b>10. Female Voice 10</b><span>Animated voice — plays on the maintenance screen</span></div>
+          <button class="btn-ghost" type="button" data-preview="https://raw.githubusercontent.com/jahirulsk3342/jrk-ic-data/main/music/voice10-female.mp3">&#9654; Play</button>
           <input type="radio" name="maintMusic" value="voice10" style="width:22px;height:22px;accent-color:#C78F0A">
         </div>
         <div class="row">
-          <div class="lab"><b>Sound OFF</b><span>Maintenance screen par koi awaaz nahi</span></div>
+          <div class="lab"><b>Sound OFF</b><span>No sound on the maintenance screen</span></div>
           <input type="radio" name="maintMusic" value="off" style="width:22px;height:22px;accent-color:#C78F0A">
         </div>
       </div>
@@ -517,12 +540,12 @@
 
     <!-- MESSAGE ALERT -->
     <section id="view-message" class="view hidden">
-      <div class="page-head"><h2>Message Alert</h2><p>Announcement message — app khulne par users ko popup mein dikhega</p></div>
+      <div class="page-head"><h2>Message Alert</h2><p>Announcement message — users see it as a popup when the app opens</p></div>
       <div class="card">
         <h3>Announcement Message</h3>
-        <label class="f" for="inAnnouncement">Message likho — Save karte hi sab users ko dikhega</label>
+        <label class="f" for="inAnnouncement">Write a message — every user sees it after Save</label>
         <textarea id="inAnnouncement" placeholder="Example: New IC codes added today."></textarea>
-        <p class="who" style="text-align:left;margin-top:8px">Message badloge to popup dobara dikhega. Khali chhodkar Save karoge to koi announcement nahi dikhega.</p>
+        <p class="who" style="text-align:left;margin-top:8px">Changing the message shows the popup again. Save it empty to show no announcement.</p>
       </div>
       <button class="btn-gold" id="saveBtn3" type="button">Save Settings</button>
       <p class="status" id="saveStatus3"></p>
@@ -530,7 +553,7 @@
 
     <!-- WHOLESALER RATE -->
     <section id="view-rate" class="view hidden">
-      <div class="page-head"><h2>Wholesaler Rate</h2><p>Roz ka wholesaler rate yahan badlo — Save karte hi app mein date ke saath dikhega</p></div>
+      <div class="page-head"><h2>Wholesaler Rate</h2><p>Change the daily wholesaler rate here — it shows in the app with the date after Save</p></div>
       <div class="card">
         <h3>Daily Rate Update</h3>
         <label class="f" for="inPriceDate">Rate Date</label>
@@ -553,7 +576,7 @@
         <div style="display:flex;gap:10px"><input type="number" id="rate_glassCurved_lo" value="35" style="flex:1"><input type="number" id="rate_glassCurved_hi" value="120" style="flex:1"></div>
         <label class="f">Tempered Glass — iPhone (₹ low – high)</label>
         <div style="display:flex;gap:10px"><input type="number" id="rate_glassIphone_lo" value="16" style="flex:1"><input type="number" id="rate_glassIphone_hi" value="170" style="flex:1"></div>
-        <p class="who" style="text-align:left;margin-top:8px">Display Match, Touch Combo aur Tempered Glass — teeno card mein yahi wholesaler rate dikhega.</p>
+        <p class="who" style="text-align:left;margin-top:8px">This wholesaler rate shows on the Display Match, Touch Combo and Tempered Glass cards.</p>
       </div>
       <button class="btn-gold" id="saveBtn4" type="button">Save Settings</button>
       <p class="status" id="saveStatus4"></p>
@@ -587,7 +610,7 @@ function show(view) {
 function setStatus(el, msg, cls) { if (el) { el.textContent = msg || ""; el.className = "status" + (el.classList.contains("left") ? " left" : "") + (cls ? " " + cls : ""); } }
 function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function fmtDate(ms) { if (!ms) return "—"; try { return new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return "—"; } }
-function fmtDateTime(ms) { if (!ms) return "—"; try { return new Date(ms).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }); } catch (e) { return "—"; } }
+function fmtDateTime(ms) { if (!ms) return "—"; try { return new Date(ms).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true }); } catch (e) { return "—"; } }
 function initial(name, email) { const s = String(name || email || "?").trim(); return s ? s.charAt(0).toUpperCase() : "?"; }
 
 /* ---------- drawer + navigation ---------- */
@@ -696,13 +719,13 @@ const __prevAudio = new Audio();
 document.querySelectorAll("[data-preview]").forEach(btn => {
   btn.addEventListener("click", () => {
     const url = btn.getAttribute("data-preview");
-    if (__prevAudio.src === url && !__prevAudio.paused) { __prevAudio.pause(); btn.innerHTML = "&#9654; Suno"; return; }
-    document.querySelectorAll("[data-preview]").forEach(b => b.innerHTML = "&#9654; Suno");
+    if (__prevAudio.src === url && !__prevAudio.paused) { __prevAudio.pause(); btn.innerHTML = "&#9654; Play"; return; }
+    document.querySelectorAll("[data-preview]").forEach(b => b.innerHTML = "&#9654; Play");
     __prevAudio.src = url; __prevAudio.play().catch(() => {});
-    btn.innerHTML = "&#10074;&#10074; Roko";
+    btn.innerHTML = "&#10074;&#10074; Stop";
   });
 });
-__prevAudio.addEventListener("ended", () => document.querySelectorAll("[data-preview]").forEach(b => b.innerHTML = "&#9654; Suno"));
+__prevAudio.addEventListener("ended", () => document.querySelectorAll("[data-preview]").forEach(b => b.innerHTML = "&#9654; Play"));
 
 
 async function loadConfig() {
@@ -823,13 +846,42 @@ async function loadUsers() {
 $("dashRefresh").addEventListener("click", loadUsers);
 $("usersRefresh").addEventListener("click", loadUsers);
 
-function userRowHtml(u, metaMain, metaTail) {
+function displayName(u) {
+  if (u.name) return u.name;
+  if (u.email) return u.email.split("@")[0];
+  if (u.accountId) return "Account " + u.accountId;
+  return "Gmail user";
+}
+function emailLine(u) {
+  if (u.email) return u.email;
+  if (u.accountId) return "Account ID " + u.accountId;
+  return "Gmail account";
+}
+function countryLine(u) {
+  const c = (u.loginCountry || u.country || "").trim();
+  return c ? ((u.countryFlag ? u.countryFlag + " " : "") + c) : "Country not saved";
+}
+function shortDateTime(ms) {
+  if (!ms) return "";
+  try {
+    const d = new Date(ms);
+    const date = d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+    const time = d.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit", hour12: true }).toLowerCase();
+    return date + " \u2022 " + time;
+  } catch (e) { return ""; }
+}
+function userRowHtml(u) {
+  const loginMs = Date.parse(u.lastLoginAt || "");
+  const sub = [countryLine(u),
+    u.accountId ? "ID " + u.accountId : "",
+    loginMs ? "Last login " + shortDateTime(loginMs) : "Joined " + fmtDate(u.createdAt)
+  ].filter(Boolean).join("  \u2022  ");
   return '<button class="userrow" type="button" data-uid="' + esc(u.uid) + '">'
-    + '<span class="avatar">' + esc(initial(u.name, u.email)) + '</span>'
-    + '<span class="uinfo"><span class="uname"><b>' + esc(u.name || "No name") + '</b>'
-    + (u.accountId ? '<span class="idchip">' + esc(u.accountId) + '</span>' : '')
-    + '<span class="pill ' + (u.suspended ? "off" : "on") + '" style="margin-left:auto">' + (u.suspended ? "Suspended" : "Active") + '</span>'
-    + '</span><span class="umeta"><span class="um1">' + esc(metaMain) + '</span><span class="um2">' + esc(metaTail) + '</span></span></span>'
+    + '<span class="avatar">' + esc(initial(displayName(u), u.email)) + '</span>'
+    + '<span class="uinfo"><span class="uname"><b>' + esc(displayName(u)) + '</b>'
+    + '<span class="pill ' + (u.suspended ? "off" : "on") + '">' + (u.suspended ? "Suspended" : "Active") + '</span>'
+    + '</span><span class="uemail">' + esc(emailLine(u)) + '</span>'
+    + '<span class="usub">' + esc(sub) + '</span></span>'
     + '</button>';
 }
 function bindUserRows(root) {
@@ -868,9 +920,9 @@ function renderCountries() {
     const sorted = USERS.filter(u=>u.lastLoginAt && !isNaN(Date.parse(u.lastLoginAt)))
       .sort((a,b)=>Date.parse(b.lastLoginAt)-Date.parse(a.lastLoginAt));
     ll.innerHTML = sorted.length ? sorted.slice(0,20).map(u =>
-      '<div class="cityrow"><span class="cityname">' + esc(u.name || "Gmail user")
-      + ' <span style="color:var(--muted,#8a6a33);font-size:12px">' + esc(u.email || "—") + ' · ' + esc((u.countryFlag?u.countryFlag+" ":"") + (u.loginCountry || u.country || "Unknown")) + '</span></span>'
-      + '<span class="countpill">' + esc(fmtDateTime(Date.parse(u.lastLoginAt))) + '</span></div>').join("")
+      '<div class="loginrow"><span class="logininfo"><span class="loginname">' + esc(displayName(u)) + '</span>'
+      + '<span class="loginmeta">' + esc(emailLine(u)) + '  \u2022  ' + esc(countryLine(u)) + '</span></span>'
+      + '<span class="datepill">' + esc(shortDateTime(Date.parse(u.lastLoginAt))) + '</span></div>').join("")
       : '<p class="empty">No login yet.</p>';
   }
 }
@@ -906,40 +958,52 @@ function renderDashboard() {
   // by city
   const byCity = {};
   USERS.forEach(u => {
-    const c = (u.city || "").trim() || "Unknown";
+    let c = (u.city || "").trim();
+    if (/^test(ing)?$/i.test(c)) return; // test entries do not belong in the city list
+    if (!c) c = "Unknown city";
     if (!byCity[c]) byCity[c] = { count: 0, flag: "" };
     byCity[c].count++;
-    if (!byCity[c].flag && u.countryFlag) byCity[c].flag = u.countryFlag;
+    if (!byCity[c].flag && u.countryFlag && c !== "Unknown city") byCity[c].flag = u.countryFlag;
   });
-  const cities = Object.keys(byCity).sort((a, b) => byCity[b].count - byCity[a].count || a.localeCompare(b));
+  const cities = Object.keys(byCity).sort((a, b) =>
+    ((a === "Unknown city") - (b === "Unknown city")) || byCity[b].count - byCity[a].count || a.localeCompare(b));
   $("cityList").innerHTML = cities.length
-    ? cities.map(c => '<div class="cityrow"><span class="cityname">' + esc((byCity[c].flag ? byCity[c].flag + " " : "") + c) + '</span><span class="countpill">' + byCity[c].count + (byCity[c].count === 1 ? " user" : " users") + '</span></div>').join("")
-    : '<p class="empty">No users yet.</p>';
-  // newest 5
-  const newest = USERS.slice().sort((a,b)=>b.createdAt-a.createdAt).slice(0, 5);
-  $("newList").innerHTML = newest.length
-    ? newest.map(u => userRowHtml(u, (u.city || "—"), "\u00A0• Joined " + fmtDate(u.createdAt))).join("")
-    : '<p class="empty">No users yet.</p>';
-  bindUserRows($("newList"));
+    ? cities.map(c => '<div class="cityrow"><span class="cityname"' + (c === "Unknown city" ? ' style="color:var(--muted)"' : '') + '>' + esc((byCity[c].flag ? byCity[c].flag + " " : "") + c) + '</span><span class="countpill">' + byCity[c].count + '</span></div>').join("")
+    : '<p class="empty">No city data yet.</p>';
 }
 
-function renderUsers() {
-  const q = ($("userSearch").value || "").trim().toLowerCase();
-  const list = q ? USERS.filter(u =>
+function filterUsers(q) {
+  q = (q || "").trim().toLowerCase();
+  if (!q) return USERS;
+  return USERS.filter(u =>
     (u.accountId || "").toLowerCase().indexOf(q) >= 0 ||
     (u.name || "").toLowerCase().indexOf(q) >= 0 ||
     (u.email || "").toLowerCase().indexOf(q) >= 0 ||
     (u.mobile || "").toLowerCase().indexOf(q) >= 0 ||
-    (u.loginCountry || u.country || "").toLowerCase().indexOf(q) >= 0) : USERS;
+    (u.loginCountry || u.country || "").toLowerCase().indexOf(q) >= 0);
+}
+function paintUserList(el, list, q) {
+  if (!el) return;
+  el.innerHTML = list.length
+    ? list.map(u => userRowHtml(u)).join("")
+    : '<p class="empty">' + (q ? "No user matches your search." : "No users yet.") + '</p>';
+  bindUserRows(el);
+}
+function renderUsers() {
+  const dashQ = ($("dashUserSearch") ? $("dashUserSearch").value : "") || "";
+  const dashList = filterUsers(dashQ);
+  paintUserList($("dashUserList"), dashList, dashQ.trim());
+  if ($("dashUsersCount")) $("dashUsersCount").textContent = dashQ.trim()
+    ? dashList.length + " / " + USERS.length : String(USERS.length);
+  const q = ($("userSearch").value || "").trim();
+  const list = filterUsers(q);
   $("usersCount").textContent = q
     ? list.length + " of " + USERS.length + " accounts"
     : USERS.length + (USERS.length === 1 ? " registered account" : " registered accounts");
-  $("userList").innerHTML = list.length
-    ? list.map(u => userRowHtml(u, (u.email || "—"), "\u00A0• " + ((u.countryFlag?u.countryFlag+" ":"") + (u.loginCountry || u.country || u.city || "—")) + " • Joined " + fmtDate(u.createdAt))).join("")
-    : '<div class="card"><p class="empty">' + (q ? "No user matches your search." : "No users yet.") + '</p></div>';
-  bindUserRows($("userList"));
+  paintUserList($("userList"), list, q);
 }
 $("userSearch").addEventListener("input", renderUsers);
+if ($("dashUserSearch")) $("dashUserSearch").addEventListener("input", renderUsers);
 
 /* ---------- user detail ---------- */
 function backupSummary(u) {
@@ -960,22 +1024,22 @@ function openUser(uid) {
   navTo("detail");
 }
 function renderDetail(u) {
-  $("dAvatar").textContent = initial(u.name, u.email);
-  $("dName").textContent = u.name || "No name";
+  $("dAvatar").textContent = initial(displayName(u), u.email);
+  $("dName").textContent = displayName(u);
   const pill = $("dPill");
   pill.textContent = u.suspended ? "Suspended" : "Active";
   pill.className = "pill " + (u.suspended ? "off" : "on");
   $("dChip").textContent = "Account ID: " + (u.accountId || "—");
   const rows = [
-    ["Name", u.name || "—"],
-    ["Account ID", u.accountId || "—"],
-    ["Email", u.email || "—"],
-    ["Mobile", u.mobile || "—"],
-    ["City", u.city || "—"],
+    ["Name", u.name || "Not saved"],
+    ["Account ID", u.accountId || "Not saved"],
+    ["Email", u.email || "Not saved"],
+    ["Mobile", u.mobile || "Not saved"],
+    ["City", /^test(ing)?$/i.test((u.city || "").trim()) ? "Not saved" : (u.city || "Not saved")],
     ["Country", (u.countryFlag ? u.countryFlag + " " : "") + (u.loginCountry || u.country || "—")],
-    ["Last Login", u.lastLoginAt ? fmtDateTime(Date.parse(u.lastLoginAt)) : "—"],
-    ["Phone Model", u.phoneModel || "—"],
-    ["App Opens", u.appOpens ? String(u.appOpens) : "—"],
+    ["Last Login", u.lastLoginAt ? fmtDateTime(Date.parse(u.lastLoginAt)) : "Not saved"],
+    ["Phone Model", u.phoneModel || "Not saved"],
+    ["App Opens", u.appOpens ? String(u.appOpens) : "Not saved"],
     ["Sign-Up Way", u.provider === "google" ? "Google" : (u.provider === "form" ? "Email + Password" : (u.provider || "—"))],
     ["Joined", fmtDateTime(u.createdAt)],
     ["Status", u.suspended ? "Suspended" : "Active"]
@@ -990,7 +1054,7 @@ function renderDetail(u) {
   setStatus($("detailStatus"), "", "");
   setStatus($("delStatus"), "", "");
 }
-$("detailBack").addEventListener("click", () => { detailUid = null; navTo("users"); });
+$("detailBack").addEventListener("click", () => { detailUid = null; navTo("dashboard"); });
 
 $("suspBtn").addEventListener("click", async () => {
   const u = USERS.find(x => x.uid === detailUid);
@@ -1022,7 +1086,7 @@ $("suspBtn").addEventListener("click", async () => {
 $("delBtn").addEventListener("click", () => {
   const u = USERS.find(x => x.uid === detailUid);
   if (!u) return;
-  $("delConfirmTxt").textContent = "This will permanently delete the account of " + (u.name || "this user") +
+  $("delConfirmTxt").textContent = "This will permanently delete the account of " + displayName(u) +
     " (Account ID: " + (u.accountId || "—") + ", " + (u.email || "—") + "). Their saved profile and cloud backup will be removed. This cannot be undone.";
   $("delConfirm").classList.remove("hidden");
   $("delConfirm").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1054,7 +1118,7 @@ $("delYes").addEventListener("click", async () => {
     btn.disabled = false;
     renderUsers();
     renderDashboard();
-    navTo("users");
+    navTo("dashboard");
     setStatus($("usersStatus"), "Account deleted permanently.", "ok");
   } catch (e) {
     btn.disabled = false;
