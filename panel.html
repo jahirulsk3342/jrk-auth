@@ -330,6 +330,7 @@
           <div class="mtile"><span class="stat-num" id="stYday">–</span><span class="stat-lab">New Yesterday</span></div>
           <div class="mtile"><span class="stat-num" id="stWeek">–</span><span class="stat-lab">Last 7 Days</span></div>
         </div>
+        <p class="empty" id="gmailOnlyLine" style="margin:10px 0 0;text-align:left">Gmail accounts only.</p>
       </div>
       <div class="card">
         <div class="sec-head"><h3>All Users</h3><span class="countpill" id="dashUsersCount">0</span></div>
@@ -800,6 +801,7 @@ function fsVal(v) {
   if (v.timestampValue !== undefined) return v.timestampValue;
   if (v.integerValue !== undefined) return parseInt(v.integerValue, 10);
   if (v.doubleValue !== undefined) return v.doubleValue;
+  if (v.mapValue && v.mapValue.fields) { const o = {}; Object.keys(v.mapValue.fields).forEach(k => { o[k] = fsVal(v.mapValue.fields[k]); }); return o; }
   return undefined;
 }
 function parseUserDoc(doc) {
@@ -809,11 +811,13 @@ function parseUserDoc(doc) {
   let cms = Date.parse(g("createdAt") || "");
   if (isNaN(cms) && doc && doc.createTime) cms = Date.parse(doc.createTime);
   const dataStr = typeof g("data") === "string" ? g("data") : "";
+  const nest = (g("profile") && typeof g("profile") === "object") ? g("profile") : {};
+  const pick = (...ks) => { for (const k of ks) { const v = g(k); if (v) return v; if (nest[k]) return nest[k]; } return ""; };
   return {
     uid: uid,
-    name: g("name") || "", city: g("city") || "", country: g("country") || "",
-    countryFlag: g("countryFlag") || "", loginCountry: g("loginCountry") || "", lastLoginAt: g("lastLoginAt") || "", mobile: g("mobile") || "", email: g("email") || "",
-    accountId: g("accountId") || "", provider: g("provider") || "",
+    name: pick("name","displayName","fullName"), city: pick("city"), country: pick("country"),
+    countryFlag: pick("countryFlag"), loginCountry: pick("loginCountry"), lastLoginAt: pick("lastLoginAt","lastLogin","lastSeenAt"), mobile: pick("mobile","phone"), email: pick("email","gmail","emailId","gmailId"),
+    accountId: String(pick("accountId","userCode","code") || ""), provider: pick("provider"),
     phoneModel: g("phoneModel") || g("deviceModel") || g("model") || "",
     appOpens: parseInt(g("appOpens") || g("openCount") || g("opens"), 10) || 0,
     createdAt: isNaN(cms) ? 0 : cms,
@@ -826,13 +830,19 @@ async function loadUsers() {
   setStatus($("usersStatus"), "Loading users…", "dim");
   try {
     const token = await currentUser.getIdToken();
-    const r = await fetch(USERS_URL, { headers: { "Authorization": "Bearer " + token } });
-    if (r.status === 404) { USERS = []; }
-    else {
+    const docs = [];
+    let pageToken = "";
+    for (let page = 0; page < 50; page++) {
+      const url = USERS_URL + (pageToken ? "&pageToken=" + encodeURIComponent(pageToken) : "");
+      const r = await fetch(url, { headers: { "Authorization": "Bearer " + token } });
+      if (r.status === 404) break;
       if (!r.ok) throw new Error("http " + r.status);
       const j = await r.json();
-      USERS = (j.documents || []).map(parseUserDoc).sort((a, b) => (Date.parse(b.lastLoginAt||"")||b.createdAt) - (Date.parse(a.lastLoginAt||"")||a.createdAt));
+      (j.documents || []).forEach(d => docs.push(d));
+      pageToken = j.nextPageToken || "";
+      if (!pageToken) break;
     }
+    USERS = docs.map(parseUserDoc).sort((a, b) => (Date.parse(b.lastLoginAt||"")||b.createdAt) - (Date.parse(a.lastLoginAt||"")||a.createdAt));
     setStatus($("dashStatus"), "", "");
     setStatus($("usersStatus"), "", "");
     renderDashboard();
@@ -939,6 +949,9 @@ function renderDashboard() {
     if (u.createdAt >= weekStart) w++;
   });
   countUp($("stTotal"), USERS.length);
+  const withGmail = USERS.filter(u => u.email).length;
+  const gl = $("gmailOnlyLine");
+  if (gl) gl.textContent = USERS.length + (USERS.length === 1 ? " Gmail account" : " Gmail accounts") + " in total \u2022 " + withGmail + " with Gmail ID saved" + (USERS.length - withGmail > 0 ? " \u2022 " + (USERS.length - withGmail) + " will fill in when that user opens the updated app" : "");
   countUp($("stToday"), t);
   countUp($("stYday"), y);
   countUp($("stWeek"), w);
@@ -1033,7 +1046,7 @@ function renderDetail(u) {
   const rows = [
     ["Name", u.name || "Not saved"],
     ["Account ID", u.accountId || "Not saved"],
-    ["Email", u.email || "Not saved"],
+    ["Email", u.email || "Not saved yet \u2014 fills in when this user opens the updated app"],
     ["Mobile", u.mobile || "Not saved"],
     ["City", /^test(ing)?$/i.test((u.city || "").trim()) ? "Not saved" : (u.city || "Not saved")],
     ["Country", (u.countryFlag ? u.countryFlag + " " : "") + (u.loginCountry || u.country || "—")],
